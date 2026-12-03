@@ -788,7 +788,6 @@ elements:
     order: 0
     note: ""
     links:
-      - "Dependency «stereotyped relationship» → FRAME_Data_Object"  # {9DF97F1F-DC3C-4db3-8954-6BF97B0AD55B} → {E7EE3D31-EDA6-4506-AC90-72E1B060AC3A}
       - "Dependency «stereotyped relationship» → FRAME_Datastore"  # {153E0301-97CA-4737-9E8F-0F4BF578BA7F} → {2F437CA9-C0FF-41f3-9525-AE9C5C17757B}
       - "Dependency «stereotyped relationship» → FRAME_Functional_Area"  # {19EF406D-5335-49B4-9789-4E024AE52A54} → {16407759-CEF7-47fe-A00A-5548BDB9B69A}
       - "Dependency «stereotyped relationship» → FRAME_Functionality"  # {E0F83656-2A4C-443f-98C3-F3AF2DD047A8} → {C4DB1E76-7B23-43f5-A531-DE8028D4E618}

@@ -14,6 +14,7 @@ Conventions (FRAME Repository V5.2):
   «component of» Aggregation  part → whole  (low-level → high-level data flow, high-level → high-level data flow,
                              low-level → high-level function → functional area → system)
   «is Type of» Abstraction   sub-terminator → terminator (#68)
+  «contains»   Association   LL data flow → Information Object (→ Data Object); Application → LL function / data store / physical flow
   «served by» Association     User Need → low-level function
   «belongs to» Association    part → whole  (User Need → User Need Topic → User Need Service → User Need Group)
 """
@@ -29,7 +30,7 @@ FUNC = {'FRAME_Low_Level_Function': 0, 'FRAME_High_Level_Function': 1, 'FRAME_Fu
 ENDPOINT = set(FUNC) | {'FRAME_Terminator', 'FRAME_Datastore'}
 UN = {'FRAME_User_Need': 0, 'FRAME_User_Need_Topic': 1, 'FRAME_User_Need_Service': 2, 'FRAME_User_Need_Group': 3}
 ISSUE = {'dangling': '', 'self-reference': '#62', 'in-out': '#69', 'componentof': '#80, #81', 'generalization': '#79',
-         'servedby': '', 'belongsto': '#16', 'subterminator': '#68', 'stereotype-spelling': '#86', 'unused-flow': '#76', 'function-flows': '', 'function-parent': '',
+         'servedby': '', 'belongsto': '#16', 'subterminator': '#68', 'contains': '', 'stereotype-spelling': '#86', 'unused-flow': '#76', 'function-flows': '', 'function-parent': '',
          'context-diagram': '#91', 'duplicate': '', 'release-hygiene': ''}
 norm = lambda s: (s or '').lower().replace(' ', '')
 
@@ -79,6 +80,8 @@ def main(argv):
                     R('in-out', f'«{k["st"]}» {label(s)} → {t["name"]}: expected «{want}» for this direction (or reverse the connector)')
         if k['type'] == 'Association' and st not in ('in', 'out') and ((s['st'] in ENDPOINT and t['st'] in FLOW) or (s['st'] in FLOW and t['st'] in ENDPOINT)):
             R('in-out', f'«{k["st"]}» {label(s)} → {t["name"]}: a data flow is linked to its producer / consumer by «IN» / «OUT»')
+        if st == 'contains' and s['st'] == 'FRAME_Low_Level_Data_Flow' and t['st'] != 'FRAME_Information_Object':
+            R('contains', f'«{k["st"]}» {label(s)} → {t["name"]} ({(t["st"] or "").replace("FRAME_", "")}): a low-level data flow contains Information Objects')
         if st == 'componentof':
             if s['st'] in FLOW and t['st'] in FLOW and (FLOW[s['st']] > FLOW[t['st']] or FLOW[s['st']] == FLOW[t['st']] == 0):
                 R('componentof', f'«{k["st"]}» {label(s)} → {t["name"]} ({t["st"].replace("FRAME_", "")}) runs whole → part or between low-level flows')

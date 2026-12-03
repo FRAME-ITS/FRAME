@@ -492,9 +492,9 @@ AAAAAIAAAAAAc3RyLmRhdFVUBQAH7sIeX1BLBQYAAAAAAQABAD4AAAAtAgAAAAA=</Image>
 					</Stereotype>
 					<Stereotype name="FRAME_Low_Level_Data_Flow" metatype="FRAME_Low_Level_Data_Flow" notes="" cx="0" cy="0" bgcolor="15453831" fontcolor="-1" bordercolor="-1" borderwidth="1" hideicon="0">
 						<stereotypedrelationships>
+							<stereotypedrelationship stereotype="FRAME_Profile::contains" constraint="FRAME_Profile::FRAME_Information_Object"/>
 							<stereotypedrelationship stereotype="FRAME_Profile::adheres to" constraint="FRAME_Profile::FRAME_Specification"/>
 							<stereotypedrelationship stereotype="FRAME_Profile::component of" constraint="FRAME_Profile::FRAME_High_Level_Data_Flow"/>
-							<stereotypedrelationship stereotype="FRAME_Profile::contains" constraint="FRAME_Profile::FRAME_Data_Object;FRAME_Profile::FRAME_Information_Object"/>
 							<stereotypedrelationship stereotype="FRAME_Profile::defines" constraint="FRAME_Profile::FRAME_Requirement;FRAME_Profile::FRAME_Functionality"/>
 							<stereotypedrelationship stereotype="FRAME_Profile::OUT" constraint="FRAME_Profile::FRAME_Datastore;FRAME_Profile::FRAME_High_Level_Function;FRAME_Profile::FRAME_Low_Level_Function;FRAME_Profile::FRAME_System;FRAME_Profile::FRAME_Terminator;FRAME_Profile::FRAME_Functional_Area"/>
 							<stereotypedrelationship stereotype="FRAME_Profile::served by" constraint="FRAME_Profile::FRAME_Physical_Data_Flow"/>
