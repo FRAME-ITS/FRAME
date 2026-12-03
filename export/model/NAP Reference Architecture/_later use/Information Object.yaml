@@ -58,6 +58,15 @@ elements:
       "structureRef": ""
     note: |
       ID Information shall contain authorisation credentials for the respective NAP Content Provider entity.
+  - name: "ID verification result"
+    guid: "{E0E881DF-430D-4e3e-9A82-094FCA6B6E53}"
+    type: "Object"
+    stereotype: "FRAME_Information_Object"
+    status: "Proposed"
+    version: "1.0"
+    order: 0
+    note: |
+      The ID verification result can either be successful, resulting in the NAP user being provided with authorisation credentials, or unsuccessful, resulting in the NAP user request being rejected.
   - name: "Metadata"
     guid: "{B6CFF10C-AB9F-46d7-88EA-2C71C4A0BF1A}"
     type: "Object"

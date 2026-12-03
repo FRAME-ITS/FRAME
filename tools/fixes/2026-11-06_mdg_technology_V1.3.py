@@ -137,7 +137,9 @@ DROP = [('defines', 'FRAME_ITS_Service_Added_Value', 'FRAME_Stakeholder'), ('def
         ('adheres to', 'FRAME_Agreement', 'FRAME_Role'), ('accepted by', 'FRAME_Role', 'FRAME_Agreement'),
         # issue #85: connector 3 replaced by «delivers»; connectors 1, 4, 5 removed
         ('delivered by', 'FRAME_ITS_Service', 'FRAME_ITS_Service_Added_Value'),
-        ('defines', 'FRAME_ITS_Vision', 'FRAME_Requirement'), ('defines', 'FRAME_ITS_Service_Added_Value', 'FRAME_User_Need')]
+        ('defines', 'FRAME_ITS_Vision', 'FRAME_Requirement'), ('defines', 'FRAME_ITS_Service_Added_Value', 'FRAME_User_Need'),
+        # decided 2026-12-03: a LL data flow contains Information Objects (an Information Object contains Data Objects)
+        ('contains', 'FRAME_Low_Level_Data_Flow', 'FRAME_Data_Object')]
 for st, src, tgt in DROP:
     edit_rules(src, st, lambda t: [c for c in t if c != P + tgt])
     log.append(f'Quick Linker removed: «{st}» {src[6:]} → {tgt[6:]}')

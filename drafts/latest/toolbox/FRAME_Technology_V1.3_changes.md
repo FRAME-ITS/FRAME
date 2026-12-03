@@ -28,6 +28,7 @@ Built by `tools/fixes/2026-11-06_mdg_technology_V1.3.py`.
 - Quick Linker removed: «delivered by» ITS_Service → ITS_Service_Added_Value
 - Quick Linker removed: «defines» ITS_Vision → Requirement
 - Quick Linker removed: «defines» ITS_Service_Added_Value → User_Need
+- Quick Linker removed: «contains» Low_Level_Data_Flow → Data_Object
 - Quick Linker added: «component of» High_Level_Function → High_Level_Function
 - Quick Linker added: «component of» Functional_Area → System
 - Quick Linker added: «IN» System → High_Level_Data_Flow

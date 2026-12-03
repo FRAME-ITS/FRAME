@@ -132,7 +132,7 @@ elements:
       - "Association «OUT» → Low Level Function"  # {F8FB90EF-15B0-4f01-9464-95B0EF89ED92} → {568A327F-EB2D-468d-9FA6-3CD9714EE807}
       - "Association «OUT» → System"  # {4A991BEB-39D8-4a5b-B6EB-B36E3C518C54} → {DFDAD014-1425-41e4-A8A2-F8A960161987}
       - "Association «OUT» → Terminator/ Subterminator"  # {9BB07876-E49C-4d52-BCFC-B78344600B1C} → {C619D94C-1176-4bee-86C2-D8C4FF8FB634}
-      - "Association «contains» → Data_Object"  # {18873814-9EEF-440d-9DBF-93114AE3C72F} → {D9D08334-9438-4292-8CF0-B0B048CA8A3C}
+      - "Association «contains» → InformationObject"  # {18873814-9EEF-440d-9DBF-93114AE3C72F} → {23EBC3DA-D923-4f06-8F70-6D29A77E7973}
       - "Association «served by» → Physical Dataflow"  # {B985BBE5-C2CE-4fbd-B90E-73981FABBC40} → {AC1DD116-B224-4693-B0FE-4AD1D8B1246C}
   - name: "Fuctional Area"
     guid: "{21EEE2BA-B8F1-4519-AC3F-C983FE93983E}"
