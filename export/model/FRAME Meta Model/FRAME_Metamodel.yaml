@@ -113,7 +113,7 @@ elements:
       Physical Data Flows are the means of communication between Sub-systems, Modules, and Terminators/Actors in the Physical View of ITS. There are two types of Physical Data Flows: Internal, which link Sub-systems and Modules together; and External, which link Sub-systems and Modules to Terminators/Actors. The creation of a Physical View is always based on a particular Functional View, which must have passed the logical consistency checks before it can be used.
     links:
       - "Aggregation «component of» → FRAME_High_Level_Data_Flow"  # {5844534E-D51B-4666-97DD-10CB991BB962} → {35F631D7-65CE-4df9-A861-1B12E39AC463}
-      - "Association «OUT» → Fuctional Area"  # {4172F59B-47AB-4ead-8A53-28E3FC22DBD6} → {21EEE2BA-B8F1-4519-AC3F-C983FE93983E}
+      - "Association «OUT» → Functional Area"  # {4172F59B-47AB-4ead-8A53-28E3FC22DBD6} → {21EEE2BA-B8F1-4519-AC3F-C983FE93983E}
       - "Association «OUT» → High Level Function"  # {03C5AD0D-996B-4e0d-894B-3DB68F0AFE68} → {5C69204E-D06E-4f2c-8AB9-1E1F6C08EE5C}
       - "Association «OUT» → Terminator/ Subterminator"  # {1C7752F9-0E54-487f-9A35-EAF90B32740B} → {C619D94C-1176-4bee-86C2-D8C4FF8FB634}
   - name: "FRAME_Low_Level_Data_Flow"
@@ -134,7 +134,7 @@ elements:
       - "Association «OUT» → Terminator/ Subterminator"  # {9BB07876-E49C-4d52-BCFC-B78344600B1C} → {C619D94C-1176-4bee-86C2-D8C4FF8FB634}
       - "Association «contains» → InformationObject"  # {18873814-9EEF-440d-9DBF-93114AE3C72F} → {23EBC3DA-D923-4f06-8F70-6D29A77E7973}
       - "Association «served by» → Physical Dataflow"  # {B985BBE5-C2CE-4fbd-B90E-73981FABBC40} → {AC1DD116-B224-4693-B0FE-4AD1D8B1246C}
-  - name: "Fuctional Area"
+  - name: "Functional Area"
     guid: "{21EEE2BA-B8F1-4519-AC3F-C983FE93983E}"
     type: "Activity"
     stereotype: "FRAME_Functional_Area"
@@ -155,7 +155,7 @@ elements:
     note: |
       A Function, also known as a “process”, is an action that involves receiving or processing input data. This data is then either passed on to another function or sent out as information or control instructions to an external entity. Functions are categorized into different levels: High-Level Functions (HLF) and Low-Level Functions (LLF). HLFs contain a group of functions concerned with a specific part of data processing and always have component LLFs. LLFs, on the other hand, perform a specific part of the data input, process, or information output process and have no component functions. User needs are allocated to LLFs, which are the only functions used in the FRAME Methodology.
     links:
-      - "Aggregation «component of» → Fuctional Area"  # {A1D60A93-0F3E-4de3-82A3-281A28EA097B} → {21EEE2BA-B8F1-4519-AC3F-C983FE93983E}
+      - "Aggregation «component of» → Functional Area"  # {A1D60A93-0F3E-4de3-82A3-281A28EA097B} → {21EEE2BA-B8F1-4519-AC3F-C983FE93983E}
       - "Association «IN» → FRAME_High_Level_Data_Flow"  # {9DA03636-1979-4267-88E0-4A33BD2C4AFB} → {35F631D7-65CE-4df9-A861-1B12E39AC463}
       - "Association «IN» → FRAME_Low_Level_Data_Flow"  # {9C081F45-C397-4c78-8146-0A0179FCFC39} → {3DA4C5ED-3529-4c62-BB04-DBC9641EA039}
   - name: "ITSBusinessProcess"
@@ -284,7 +284,7 @@ elements:
     note: |
       A Function, also known as a “process”, is an action that involves receiving or processing input data. This data is then either passed on to another function or sent out as information or control instructions to an external entity. Functions are categorized into different levels: High-Level Functions (HLF) and Low-Level Functions (LLF). HLFs contain a group of functions concerned with a specific part of data processing and always have component LLFs. LLFs, on the other hand, perform a specific part of the data input, process, or information output process and have no component functions. User needs are allocated to LLFs, which are the only functions used in the FRAME Methodology.
     links:
-      - "Aggregation «component of» → Fuctional Area"  # {9FE60D0E-1C0A-426c-B956-80C7599B510E} → {21EEE2BA-B8F1-4519-AC3F-C983FE93983E}
+      - "Aggregation «component of» → Functional Area"  # {9FE60D0E-1C0A-426c-B956-80C7599B510E} → {21EEE2BA-B8F1-4519-AC3F-C983FE93983E}
       - "Aggregation «component of» → High Level Function"  # {821C625A-B952-4199-A329-7D03C9FBE62F} → {5C69204E-D06E-4f2c-8AB9-1E1F6C08EE5C}
       - "Association «IN» → FRAME_Low_Level_Data_Flow"  # {83E2A392-0C84-40bf-91A9-1B230785F875} → {3DA4C5ED-3529-4c62-BB04-DBC9641EA039}
       - "Association «adheres to» → Specification"  # {1CBB1B95-7458-4201-8E24-B09C00D10839} → {32E1A53D-B9C9-4180-BD66-998E967D5E33}
