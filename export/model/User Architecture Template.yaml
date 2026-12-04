@@ -55,6 +55,14 @@ elements:
     order: 0
     note: ""
   - name: ""
+    guid: "{8FB36052-AF4F-4DFC-B30C-5F098FA66C6D}"
+    type: "Text"
+    status: "Proposed"
+    version: "1.0"
+    order: 0
+    note: |
+      New Architecture Subset
+  - name: ""
     guid: "{A7391586-F8DF-473d-BFDD-2BF7927045FF}"
     type: "Text"
     stereotype: "NavigationCell"
@@ -63,6 +71,18 @@ elements:
     version: "1.0"
     order: 0
     note: ""
+  - name: ""
+    guid: "{E7606695-53DA-4085-8D5A-3B68FA00A7FF}"
+    type: "Text"
+    status: "Proposed"
+    version: "1.0"
+    order: 0
+    note: |
+      Landing page of your new architecture subset (User Architecture Template).
+      
+      The boxes below open the diagrams of the views: 00 Motivational Layer, 01 User Needs, 02 Functional View, 03 Organisational View, 04 Physical View, 05 Communication View and 06 Security View. The diagrams are empty and are filled while you build your architecture subset.
+      
+      How to start: see the FRAME User Guide, section 4.7 and chapter 5 (attached to each release on GitHub).
   - name: "FRAME Safety Preanalysis"
     guid: "{4E4BF217-64A9-43eb-A045-F728DE111CAB}"
     type: "Text"
@@ -83,7 +103,7 @@ elements:
     tags:
       "ViewProperties": "<memo>"
     note: ""
-  - name: "https://frame-next.eu/downloads-and-documents/"
+  - name: "https://github.com/FRAME-ITS/FRAME/releases"
     guid: "{7F384E86-5560-4303-86E5-176653C80ECA}"
     type: "Text"
     alias: "User Guide"

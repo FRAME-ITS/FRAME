@@ -5,3 +5,5 @@ export/**     text eol=lf
 tools/**      text eol=lf
 reports/**    text eol=lf
 model/SYNC.json text eol=lf
+# Binary assets of the fix scripts (images loaded into the model)
+tools/fixes/assets/** binary

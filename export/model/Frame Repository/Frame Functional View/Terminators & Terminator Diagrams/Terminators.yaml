@@ -356,6 +356,7 @@ elements:
     guid: "{A528ED4C-30BF-4397-84DC-E6ADEA848E4B}"
     type: "Actor"
     stereotype: "FRAME_Terminator"
+    alias: "ors.hgvm"
     status: "Proposed"
     version: "5.1"
     order: 0
