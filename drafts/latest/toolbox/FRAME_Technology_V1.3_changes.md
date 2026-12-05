@@ -74,3 +74,4 @@ Built by `tools/fixes/2026-11-06_mdg_technology_V1.3.py`.
 - toolbox label FRAME_Application: "Application" → "Module" (1)
 - toolbox: plain UML Association ("associate" without stereotype) removed (1) - issue #92
 - model images added from V1.0: 7 (start-page images)
+- script removed: "Element Name and Prefix Duplication" (outdated; duplicates are checked read-only by tools/check.py)

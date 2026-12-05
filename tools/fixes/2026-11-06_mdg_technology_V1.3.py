@@ -21,6 +21,8 @@ Base: technology V1.2 as it was stored in the model (drafts/latest/toolbox/FRAME
   7. Diagram type FRAME_Diagram refers to its toolbox as FRAME::FRAME_Toolbox (opens with the diagram).
   8. Toolbox labels Sub-system (FRAME_Component) and Module (FRAME_Application); Actor «performs» Role replaces Role «defines» Actor.
   9. Toolbox: the plain UML Association (second "associate") removed (#92).
+ 10. Scripts: the outdated "Element Name and Prefix Duplication" removed (looks for pre-FRAME_ stereotypes and renames
+     elements interactively; tools/check.py checks duplicates read-only), see 2026-12-05_remove_model_scripts.py.
   5. Version V1.3 (technology, FRAME_Profile, FRAME_Toolbox, FRAME_Diagram).
 """
 import sys, os, re, sqlite3
@@ -201,6 +203,11 @@ imgs = v10[v10.find('<Images>'):v10.find('</Images>') + len('</Images>')]
 if '<Images>' not in x and imgs:
     x = x.replace('<DiagramProfile>', imgs + '<DiagramProfile>', 1)
     log.append(f'model images added from V1.0: {len(re.findall(r"<DataRow>", imgs))} (start-page images)')
+
+# 10. scripts of the technology (Scripting window, group "FRAME Architecture")
+for name in re.findall(r'<Script name="([^"]+)"', x):
+    log.append(f'script removed: "{name}" (outdated; duplicates are checked read-only by tools/check.py)')
+x = re.sub(r'<Scripts>.*?</Scripts>', '<Scripts/>', x, flags=re.S)
 
 # 5. versions
 x = x.replace('name="FRAME Architecture" version="V1.2"', 'name="FRAME Architecture" version="V1.3"')
