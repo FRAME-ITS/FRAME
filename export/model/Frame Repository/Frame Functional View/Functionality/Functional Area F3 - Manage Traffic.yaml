@@ -139,7 +139,7 @@ elements:
     version: "5.0"
     order: 0
     note: |
-      This High-level Function shall provide the facilities needed manage traffic using the urban road network.  It shall be possible to manage the traffic through control measures that result in the output of indications to drivers as to how they are to behave.  The facilities in the Function shall make it possible for these indications to be commands to stop and go, or messages asking that certain other actions are taken, e.g. divert to alternative route.  It shall also be possible for priority to be given to selected road users both at individual points and on routes through the road network.  Data objects about the movement of traffic in the urban road network shall be collected and sent to other parts of the Manage Traffic Area, to other Areas, and other Systems for their own use.
+      This High-level Function shall provide the facilities needed to manage traffic using the urban road network.  It shall be possible to manage the traffic through control measures that result in the output of indications to drivers as to how they are to behave.  The facilities in the Function shall make it possible for these indications to be commands to stop and go, or messages asking that certain other actions are taken, e.g. divert to alternative route.  It shall also be possible for priority to be given to selected road users both at individual points and on routes through the road network.  Data objects about the movement of traffic in the urban road network shall be collected and sent to other parts of the Manage Traffic Area, to other Areas, and other Systems for their own use.
     links:
       - "Aggregation «component of» → F3. Manage Traffic"  # {FE3E13FC-53C4-4a48-B54A-383F81CB0C14} → {E9EDA059-38C0-41ba-9127-FF30B58B7C0D}
       - "Aggregation «component of» → F3.1 Provide Traffic Control"  # {48AFCEFE-ED5B-42e7-AC51-2DFE06166401} → {226ED187-DB7A-409f-B509-BA8DBFFB6DB6}
@@ -209,7 +209,7 @@ elements:
     tags:
       "Functionnal Requirements": "#N/A"
     note: |
-      This High-level Function shall provide the facilities needed manage traffic using the inter-urban road network.  It shall be possible for the Traffic to be managed through control measures that result in the output of indications to drivers.  The Function shall enable these indications to be such things as messages asking that certain other actions are taken, e.g. change lane, travel at or below a certain speed, divert to an alternative route, etc.  It shall also be possible for priority for road use to be given to selected users through parts of the road network.  Data objects about the movement of traffic in the inter-urban road network shall be collected and sent to other parts of the Manage Traffic Area, to other Areas, and other Systems for their own use.
+      This High-level Function shall provide the facilities needed to manage traffic using the inter-urban road network.  It shall be possible for the Traffic to be managed through control measures that result in the output of indications to drivers.  The Function shall enable these indications to be such things as messages asking that certain other actions are taken, e.g. change lane, travel at or below a certain speed, divert to an alternative route, etc.  It shall also be possible for priority for road use to be given to selected users through parts of the road network.  Data objects about the movement of traffic in the inter-urban road network shall be collected and sent to other parts of the Manage Traffic Area, to other Areas, and other Systems for their own use.
     links:
       - "Aggregation «component of» → F3. Manage Traffic"  # {13C87C11-5BAC-4459-98DC-46F4C28846F2} → {E9EDA059-38C0-41ba-9127-FF30B58B7C0D}
       - "Aggregation «component of» → F3.1 Provide Traffic Control"  # {B3BF6173-F1C5-4643-8872-2CC874786C01} → {226ED187-DB7A-409f-B509-BA8DBFFB6DB6}
@@ -1690,7 +1690,7 @@ elements:
     version: "5.0"
     order: 1
     note: |
-      This High-level Function shall provide the facilities needed control traffic using the urban road network.  It shall be possible for the traffic to be controlled using indications that may be commands to stop and go, or messages asking that certain other actions are taken, e.g. divert to alternative route.  Thus the output of the commands shall be possible through devices providing single or multiple indications, and/or text messages.  The Function shall include facilities that enable priority to be given to selected road users both at individual points and on routes through the road network.  The operation of output Functions shall be monitored and incorrect responses reported.
+      This High-level Function shall provide the facilities needed to control traffic using the urban road network.  It shall be possible for the traffic to be controlled using indications that may be commands to stop and go, or messages asking that certain other actions are taken, e.g. divert to alternative route.  Thus the output of the commands shall be possible through devices providing single or multiple indications, and/or text messages.  The Function shall include facilities that enable priority to be given to selected road users both at individual points and on routes through the road network.  The operation of output Functions shall be monitored and incorrect responses reported.
     links:
       - "Aggregation «component of» → F3.1.1 Provide Urban Traffic Management"  # {80139962-3A54-49c2-9ECA-B2D03243605E} → {F2989AC8-51A0-4913-B32E-0D5E048A4788}
       - "Association → F3.1.1.5.11 Monitor Access to Urban Zones"  # {B553B2FC-30FD-448a-8FC2-C8068B10596D} → {E68E87F7-7F1C-4a9f-84D9-3847A5A8FAB0}
@@ -3029,10 +3029,10 @@ elements:
     note: |
       This Function shall be capable of providing the following facilities:
       
-      (1)  The ability to manage the store of Inter-urban Traffic Data.
+      (1)  The ability to manage the store of Urban Traffic Data.
       (2)  The ability to collect data about  traffic conditions (i.e. traffic flows, road segment use, journey times, etc.) in the urban road network and car park data from other functionality in the Manage Traffic Functional Area.
       (3) The ability to receive data about traffic conditions  (i.e. traffic flows, predicted road segment use (from trip plans), journey times, etc.) from functionality in the Provide Electronic Payment Facilities, Provide Support for Host Vehicle Systems and Provide Traveller Journey Assistance Functional Areas, plus the Cellular Communications Provider.
-      (4) The ability to collate and fuse all data that is collected and received, using the inter-urban road network static data as a mechanism for achieving this where necessary.
+      (4) The ability to collate and fuse all data that is collected and received, using the urban road network static data as a mechanism for achieving this where necessary.
       (5) The ability to exchange data collected by the Function with similar functionality in another instance of the System, through the Other Related System, Urban Traffic Management System.
       (6) The ability to load the collated and fused data into the store of Urban Traffic Data in a coherent way that makes it easy to retrieve it for particular road segments, or larger parts of the urban road network.
       (7) The ability to  provide the collated and fused data from  the store of Urban Traffic Data  to other functionality in the Manage Traffic area, either for its own use, or for sending to functionality in other Functional Areas and to  entities outside the System.
