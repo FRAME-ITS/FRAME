@@ -456,7 +456,6 @@ elements:
     note: |
       It contains data objects created from inputs the Hazardous Goods Vehicle Driver has made to provide a request to implement a previously created route for a Hazardous Goods Vehicle and must include the unique identifier for the route.
     links:
-      - "Aggregation «component of» → F9.4 Provide Hazardous Goods Management"  # {1BE0F732-37A4-4b2c-BF7E-397E218A13A0} → {E103AEF6-B156-44ba-8A7D-9B1C3D138571}
       - "Aggregation «component of» → fd.hgvd-vehicle_route_inputs"  # {8C9DD0C8-E708-4037-8526-77FCBFAAAF8E} → {A8D1A82D-3FE9-44f1-8246-62AEC593A55E}
       - "Association «OUT» → F9.4.6 Provide Interface for Hazardous Goods Vehicle Driver"  # {B5D94D27-39AC-4d5c-A359-97D491AE1DAC} → {3ECE82EA-7550-46b0-9D04-152E6A4939BE}
   - name: "fd.hgvd-redetermine_route_request"
@@ -10019,7 +10018,7 @@ elements:
     note: |
       It contains data objects that provide information about the current status of service areas that is for output to Drivers by the Host Vehicle.
     links:
-      - "Aggregation → mt.pshvs_traffic_regulations"  # {2AC09AA8-390F-4ad5-9EC9-C7132121DAE3} → {E5C8C728-3896-4ea2-82FA-F35B0A53E0B1}
+      - "Aggregation «component of» → mt.pshvs_traffic_regulations"  # {2AC09AA8-390F-4ad5-9EC9-C7132121DAE3} → {E5C8C728-3896-4ea2-82FA-F35B0A53E0B1}
       - "Association «OUT» → F5.16.1 Manage Communication from Vehicle to Driver"  # {552B2314-73A2-44ca-997A-A084E32914A1} → {DE09B5F2-6135-412e-BF14-56D1B22FFA77}
   - name: "mt.pshvs_short_term_road_condition_warning"
     guid: "{7044D7EC-64A1-4194-84BC-DFA12BB35111}"
@@ -10371,6 +10370,7 @@ elements:
     note: |
       It contains data objects that provide information about de-icing and/or snow clearing work that is taking place on the urban and/or inter-urban parts of the road network and is used for monitoring a trip being made by a Traveller using a nomadic device for its implementation.
     links:
+      - "Aggregation «component of» → mt.ptja_maintenance_information"  # {84A4D11C-2D30-46e1-9F52-20D31A0FA235} → {9169D931-CE1C-4890-8433-E4B1B6353D52}
       - "Association «OUT» → F6.3.11 Monitor Trip Plan Implementation for Traveller"  # {23C65EC6-452B-41f5-BD0B-FE145D4E4B3C} → {5E4985B8-7E3A-4d93-B710-136DEB7E8EE6}
   - name: "mt.ptja_environmental_data"
     guid: "{90526BCB-E898-406a-A492-75715707669D}"
@@ -10510,6 +10510,7 @@ elements:
     note: |
       It contains data objects that provide information about roadworks that are taking place within the road network and is for use in trip planning for Travellers.
     links:
+      - "Aggregation «component of» → mt.ptja_maintenance_information"  # {C8250358-6FB9-43de-849D-77B7C3A6402F} → {9169D931-CE1C-4890-8433-E4B1B6353D52}
       - "Association «OUT» → F6.3.11 Monitor Trip Plan Implementation for Traveller"  # {4896D023-20D3-4522-8B99-8D8DBC5F09D4} → {5E4985B8-7E3A-4d93-B710-136DEB7E8EE6}
   - name: "mt.ptja_service_area_occupancy"
     guid: "{BC5C8686-420A-4849-A0AA-3CE5736F81BA}"
@@ -22711,7 +22712,6 @@ elements:
     note: |
       It contains output to the Heavy Goods Vehicle Driver that have been created from data objects provided by functionality in the Provide Support for Co-operative Systems Functional Area and includes an indication of the success or failure of a previously requested route creation.  If the creation has been successful, data objects containing the unique identifier for the route will be included, but if not then data objects will be included to indicate why the creation failed.
     links:
-      - "Aggregation «component of» → F9.4 Provide Hazardous Goods Management"  # {C16216A1-A5D4-4129-A9CE-D1D7D46FF4DD} → {E103AEF6-B156-44ba-8A7D-9B1C3D138571}
       - "Aggregation «component of» → td.hgvd-route_outputs"  # {4A00B8AF-E7B3-4607-9CA7-AD304B833FA9} → {A3BC9CAB-FD0D-4d1a-8A12-6FA8D109AE7B}
       - "Association «OUT» → Hazardous Goods Vehicle Driver"  # {FF1637AA-1676-4bdc-B56A-C288AC630627} → {66444DF9-66BA-45a2-B244-CFE4848E2FBA}
   - name: "td.hgvd-vehicle_deviating_from_route"
@@ -24854,8 +24854,8 @@ elements:
     note: |
       It contains outputs to the Road Network Operator that have been created from data objects provided by functionality in the Manage Traffic Functional Area and includes an output of the data about the urban road network currently held in the Urban Road Stat
     links:
-      - "Aggregation → To Operator"  # {E24131EA-EC61-4648-B09B-A52286533F4F} → {BED224D6-0F6C-4a10-9057-54D9140F33F4}
-      - "Aggregation → to.rno-urban_outputs"  # {2E219984-FA9E-40e1-8BE6-D8A5A4BE2BD7} → {E979840C-868E-4bd3-8ECC-97A86E200D25}
+      - "Aggregation «component of» → To Operator"  # {E24131EA-EC61-4648-B09B-A52286533F4F} → {BED224D6-0F6C-4a10-9057-54D9140F33F4}
+      - "Aggregation «component of» → to.rno-urban_outputs"  # {2E219984-FA9E-40e1-8BE6-D8A5A4BE2BD7} → {E979840C-868E-4bd3-8ECC-97A86E200D25}
       - "Association «OUT» → Road Network Operator"  # {79ECB32D-8344-40cd-9BDC-AA3D94EEE20C} → {29663965-6B51-4bd0-85FF-28C9510C17C5}
   - name: "to.rno-urban_traffic_responses"
     guid: "{8B835D05-8E3E-4bc1-8640-BDF2C7A695A7}"

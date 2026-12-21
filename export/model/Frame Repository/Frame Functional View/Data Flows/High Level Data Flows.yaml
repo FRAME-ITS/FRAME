@@ -3162,10 +3162,8 @@ elements:
     note: |
       It contains data objects that provide information about maintenance work that is taking place on the urban and/or inter-urban parts of the road network.
     links:
-      - "Aggregation → mt.ptja_de-icing_data_for_trip_monitoring"  # {84A4D11C-2D30-46e1-9F52-20D31A0FA235} → {CB0AE80C-1DBA-4929-B1BD-C5EBBA92C861}
-      - "Aggregation → mt.ptja_roadworks_information_for_trip_monitoring"  # {C8250358-6FB9-43de-849D-77B7C3A6402F} → {23814130-7B7E-4861-B939-380C4568A733}
+      - "Aggregation «component of» → mt.ptja_data_transfer"  # {DBD2E8F6-7C88-459d-9630-086715F52003} → {FE02929D-CECA-4de1-98D6-510BD23EF7B6}
       - "Association «OUT» → F6.3 Support Trip"  # {ADA1212A-5DCF-4941-ABD4-604E8A9D129B} → {5443746E-DAB0-49fb-9EB8-533BFD7558A7}
-      - "Association «served by» → mt.ptja_data_transfer"  # {DBD2E8F6-7C88-459d-9630-086715F52003} → {FE02929D-CECA-4de1-98D6-510BD23EF7B6}
   - name: "mt.ptja_network_traffic_conditions"
     guid: "{21D0F2CC-A72C-43ae-8A79-20F277CC018A}"
     type: "Interface"
@@ -4648,7 +4646,6 @@ elements:
     note: |
       It contains output to the External Services Providers that have been created from data objects provided by functionality in the Provide Support for Host Vehicle Systems Functional Area and includes requests for information about services that are provided by external entities, or the responses to previous requests from those entities.
     links:
-      - "Aggregation → tesp.g-map_data_updates"  # {71778E5A-4923-407f-9216-4ADD61E0D90D} → {D05882AC-CF49-4465-83B0-B74A0960DD29}
       - "Aggregation «component of» → To External Service Provider"  # {9D50388F-4CB2-44db-8B0D-75FFBB5927C8} → {CB0E5267-0EB0-4bc5-979C-11C135689F57}
       - "Association «OUT» → External Service Provider"  # {F91EAB4B-B4EC-4281-A064-5335B8DBF2D4} → {73960376-E008-4811-B5BB-B58A1E143730}
   - name: "tesp-ptja_outputs"
@@ -4687,6 +4684,7 @@ elements:
     links:
       - "Aggregation «component of» → To External Service Provider"  # {65D5E54C-DEAF-40ec-9FB8-77C8B8BF3252} → {CB0E5267-0EB0-4bc5-979C-11C135689F57}
       - "Aggregation «component of» → tesp-mt_outputs"  # {5C66CFC9-5D78-4ebc-9037-98D6EC5E11EB} → {32E2EC16-4A19-44d0-827F-7D79622FC752}
+      - "Aggregation «component of» → tesp-pshvs_outputs"  # {71778E5A-4923-407f-9216-4ADD61E0D90D} → {FAA5D67D-40D6-419f-A090-C50D3A8C8251}
       - "Association «OUT» → Geographic Information Provider"  # {DBE68214-0685-4f8e-B53F-D5EDEA8901AC} → {35686FDB-AF89-41d3-B16B-2506BC4F27E1}
   - name: "tesp.ttip-traffic_data"
     guid: "{6E828B6C-3706-4ef3-BB89-63AF69F57839}"
@@ -4971,8 +4969,8 @@ elements:
     note: |
       It contains outputs to the Bridge and Tunnel Operators that have been created from data objects provided by functionality in the Manage Traffic Functional Area and includes outputs that are concerned with the management of traffic using bridges and tunnels that are part of the road network.
     links:
-      - "Aggregation → To Operator"  # {56396A40-8D7B-4dd9-9BE4-DFBE182E8516} → {BED224D6-0F6C-4a10-9057-54D9140F33F4}
       - "Aggregation → to-mt_outputs"  # {475B2B9A-B890-4b08-9247-3314FFCA8BC3} → {C1A7ED89-E67F-4162-9679-4BBFECBAEF75}
+      - "Aggregation «component of» → To Operator"  # {56396A40-8D7B-4dd9-9BE4-DFBE182E8516} → {BED224D6-0F6C-4a10-9057-54D9140F33F4}
       - "Association «OUT» → Operator"  # {E64623B1-7D7F-4769-A896-E961ADC043DB} → {102BBDF5-FF2D-4077-AD52-BEE0EA237E1C}
   - name: "to-mpto_outputs"
     guid: "{B9682BF0-890D-465b-9803-4D5F6AA2A287}"

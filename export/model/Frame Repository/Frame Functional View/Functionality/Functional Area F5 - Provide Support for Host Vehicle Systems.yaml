@@ -336,8 +336,6 @@ elements:
       This High-level Function shall provide facilities that enable the Host Vehicle to detect various forms of entity that are in its immediate surroundings.  These forms of entity shall include equipped Vehicles, other road users (i.e. non-equipped Vehicles, Cyclists and Motorcyclists), Pedestrians, Atmospheric Environment, visibility, the road surface and Stationary Objects.  The functionality shall create data objects to represent these entities and combine them with data objects it collects about the way that the Host Vehicle is operating to determine any possible conflicts and/or unsafe situations.  The Driver of the Host Vehicle will be sent warnings about these by the functionality, which will also pass the data objects about the conflict and/or unsafe situations to Other Vehicles.  Some of the data objects collected, such as visibility, will be combined with the data provided by Other Vehicles to provide the Driver of the Host Vehicle with a more comprehensive picture of the area around it.
     links:
       - "Aggregation «component of» → F5. Provide Support for Host Vehicle Services"  # {1B3C54A7-9750-48c7-B734-59B5C151563B} → {F1EBADEA-D763-4ff2-9557-A98565A22658}
-      - "Association → F5.15.3.1 Predict Host Vehicle Trajectory"  # {2B963DD3-C367-4105-BF7D-36166E4A6879} → {1104A701-AC9D-4027-81D9-C1D4476BC3DD}
-      - "Association → F5.15.3.2 Analyse Road Situation around Host Vehicle"  # {C574DF84-6262-435c-AF0D-8F3058FF00BF} → {0A5D11AA-6D5C-4ed1-9EE0-1157A6B90784}
       - "Association «IN» → fae-local_vehicle_atmospheric_conditions"  # {A77EFB13-4B35-4a8f-A14E-5536C3EB8D0D} → {2CA55DA1-0A9C-45bc-BDFF-AA286AA48382}
       - "Association «IN» → fae-local_vehicle_visibility_conditions"  # {1740F480-05CA-42d0-B67F-299AC01E677A} → {174A7C5F-8B76-4286-B9DB-CF11629E9A6B}
       - "Association «IN» → pshvs.mt_inter-urban_low_visibility_message"  # {317552BB-6D97-4460-BC7E-B7188B14EFC5} → {469BA67D-04FE-406d-B364-781C31CBEC61}
@@ -420,8 +418,6 @@ elements:
     links:
       - "Aggregation «component of» → F5. Provide Support for Host Vehicle Services"  # {6B46CBE9-A7E9-43fa-B78F-683896B9750F} → {F1EBADEA-D763-4ff2-9557-A98565A22658}
       - "Aggregation «component of» → F5.15 Provide In-vehicle Detection and Analysis"  # {CB0F88DB-B182-4f8b-840D-2744271923B0} → {F8617CCE-0051-448b-9A40-576C60C469AB}
-      - "Association → F5.15.3.1 Predict Host Vehicle Trajectory"  # {4DA056B1-AFF0-4032-B359-8F62969B6110} → {1104A701-AC9D-4027-81D9-C1D4476BC3DD}
-      - "Association → F5.15.5 Collect & forward local Host Vehicle conditions"  # {B047282D-D766-40a4-82A8-5E269D0F403D} → {A4C5F193-840C-4a95-96F3-77208D9A468D}
       - "Association «IN» → flds-vehicle_location_for_attitude"  # {AACE0898-96ED-4f34-9DD1-2D33C5BCBDA4} → {BD87374A-2ADA-4393-96CD-6AC5DF289605}
       - "Association «IN» → pshvs_data_for_incorrect_vehicle_attitude_warnings"  # {AC0AA5FE-0B07-48a4-9815-76DB1FE02F82} → {7D52227B-C64A-4c99-8C5B-D8F8EE36C472}
       - "Association «IN» → pshvs_local_vehicle_atmospheric_data"  # {59594826-ACAB-4f75-A3F8-237574ABFBF9} → {3305357F-B743-4497-9D8E-266CE1B0491A}
@@ -1522,4 +1518,3 @@ elements:
       - "Association «IN» → pshvs_vehicle_trip_plan_draft"  # {E824C52A-084A-44e7-AA5B-5FC06FE71EC2} → {8F769440-5B0E-4734-AFB5-2984C65FFAF4}
       - "Association «IN» → pshvs_vehicle_trip_plan_for_bookings"  # {9133ECA1-FE05-4b1e-92FE-86C0CBD638B3} → {F91A42CD-34A5-4289-8397-3241365340F4}
       - "Association «IN» → pshvs_vehicle_trip_plan_for_store"  # {C4BC428C-F188-4edb-BCBF-CA28BDB84B1A} → {B65678CF-374D-448a-B7BC-AF734FF75658}
-      - "Association «belongs to» → 9.11.1.2"  # {3DE104D8-EB58-4c15-AC59-83BF85D30CF4} → {50CEA6A4-DA8F-4c44-9025-0E489BDDC247}

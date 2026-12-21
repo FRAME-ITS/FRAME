@@ -3134,7 +3134,6 @@ elements:
       The system shall be able to identify its location and contents, and generate an emergency alert on the command of the vehicle driver.
     links:
       - "Association «belongs to» → 5.3.1 Incident Management"  # {68F3A640-14E9-4451-8F48-088BDA4F1334} → {87DB28E1-0139-42c3-8721-F6BA7EFF5EED}
-      - "Association «served by» → F1.1 Set up Contract"  # {3B2D2796-C212-4b31-AE60-56B6E5011E48} → {F0DFD6A9-0F96-4a24-84F4-6381EADD1242}
       - "Association «served by» → F2.1.2.1 Identify and Classify Emergencies"  # {F21F0F46-47A0-44c8-B9A5-B31A88EFE794} → {0CE226C4-3FE8-48de-A914-6ADAD5CABBBA}
       - "Association «served by» → F2.1.2.3 Plan Emergency Intervention"  # {0CB606B6-8E03-4fe9-BA3D-36EDFE2BA4BD} → {9036B791-30B0-42db-9FF7-7545507EEA79}
       - "Association «served by» → F2.1.2.5 Manage Incident and Emergency Data"  # {BB6F9E85-DD44-422d-8960-E2926D8AE161} → {40CC5547-4CEA-41d7-ABB9-A29DE6E7BB46}
@@ -9844,6 +9843,11 @@ elements:
       The system shall be able to assist the Freight Transport Operations Manager in the preparation of Freight Transport Execution Plans.
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {A7D8D297-54E2-4a32-9A4E-2A9A670BEBEC} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F8.4.2 Manage Freight Transport Execution Plan Store"  # {2E6B2C12-5FA1-4106-9D0D-4979E3CFEFEF} → {C9CF0B31-8844-4a24-A819-7403DB01B47A}
+      - "Association «served by» → F8.4.3 Provide Freight Transport Operations Manager Interface"  # {ABAC89CC-FB76-4b0d-87F5-E124DCDA42BC} → {8FBDF54B-6B59-4624-BAA2-0843DE946DB2}
+      - "Association «served by» → F8.4.4 Prepare Freight Transport Execution Plan for Implementation"  # {CA4CF2C0-422A-43f1-B27C-AB16D7877709} → {0E77F27F-D215-45d0-B051-5C6E61E59127}
+      - "Association «served by» → F8.5.2 Collect FTEP Data from FTOM and MMS"  # {DBD9F1D0-D748-40dd-82B1-0E1A22F7CDCD} → {3A01549B-EA04-4e49-B86F-C136E05EA085}
+      - "Association «served by» → F8.5.3 Prepare FTEP"  # {0FBDA215-BB8B-44da-9B56-DE32697E8A25} → {7E0E965E-C17C-49d9-8629-C35CBB49EDE3}
   - name: "9.11.1.10"
     guid: "{1DA10162-3BB7-4da4-996D-5E597BAA88A1}"
     type: "Requirement"
@@ -9855,6 +9859,8 @@ elements:
       The system shall be able to obtain information from previous operations (e.g. by the Freight Vehicle Driver) for use in later operations (e.g. road works, access to and in Freight Terminal Areas)
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {DFA7D760-5461-4576-BA9B-33ACFF221A5E} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F8.5.1 Collect Road Network Data"  # {D600E036-9E06-42b6-BD29-7EA7E49D6331} → {3BCBC290-332B-4aa6-A554-FB6C4DFAE8BD}
+      - "Association «served by» → F8.5.2 Collect FTEP Data from FTOM and MMS"  # {9BCA2DDD-041F-4e62-99DD-74F48838528E} → {3A01549B-EA04-4e49-B86F-C136E05EA085}
   - name: "9.11.1.11"
     guid: "{99934146-04F6-40f7-A501-5F19B8E71C0D}"
     type: "Requirement"
@@ -9866,6 +9872,8 @@ elements:
       The system shall be able to collect data about each Freight Transport Operation to enable the performance of the Freight Transport Service to be evaluated.
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {8BDC0B8E-BA3D-404f-B63E-356B61B78711} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {9E59398F-50BA-4020-B3DF-E84D7EA344CB} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
+      - "Association «served by» → F8.7.3 Evaluate FTEP Implementation"  # {E0863EF2-61B2-479b-9D0F-D0AAF7C9C0F6} → {F0EF1DD1-012D-4a7d-BF47-C8E4608ECCFB}
   - name: "9.11.1.12"
     guid: "{A0516400-8819-48af-9928-2D1084DAE55E}"
     type: "Requirement"
@@ -9877,6 +9885,8 @@ elements:
       The system shall be provided with both current (dynamic) and historical data about traffic conditions in the road network, and the availability of services from other non-road based modes of transport.
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {15D899A6-AF95-4bb4-8A49-9383212D269A} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F8.5.1 Collect Road Network Data"  # {4EF34730-72F6-464c-8FCE-0AA38D57F2DA} → {3BCBC290-332B-4aa6-A554-FB6C4DFAE8BD}
+      - "Association «served by» → F8.5.2 Collect FTEP Data from FTOM and MMS"  # {6D2E8E65-2B68-4c91-9EC0-024FE204D606} → {3A01549B-EA04-4e49-B86F-C136E05EA085}
   - name: "9.11.1.13"
     guid: "{F631EED4-C8B7-4f3c-90E2-E1E78866FACE}"
     type: "Requirement"
@@ -9888,6 +9898,9 @@ elements:
       The system shall be able to deduce information about the transport network from previous operations.
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {9D9FB302-D273-432f-BD50-D615D2DB70F9} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F8.5.1 Collect Road Network Data"  # {F6955D4A-C62F-4cdd-A5B6-7E4C09C2BDE9} → {3BCBC290-332B-4aa6-A554-FB6C4DFAE8BD}
+      - "Association «served by» → F8.5.2 Collect FTEP Data from FTOM and MMS"  # {05E7EA89-CDC3-4e3b-970B-C0FECA5524E6} → {3A01549B-EA04-4e49-B86F-C136E05EA085}
+      - "Association «served by» → F8.7.3 Evaluate FTEP Implementation"  # {AFAF950F-4E04-45d1-8785-A29C124C3F62} → {F0EF1DD1-012D-4a7d-BF47-C8E4608ECCFB}
   - name: "9.11.1.14"
     guid: "{5C94C15D-4447-4381-ADDF-F2D90A1EBFA3}"
     type: "Requirement"
@@ -9912,6 +9925,7 @@ elements:
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {8645DC47-E6E2-4809-9638-1A8A919970DD} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
       - "Association «served by» → F8.6.5 Provide FTOM Interface for FTEP Monitoring"  # {134FD656-0B90-484e-BAA1-CC0EC2FD77FD} → {8AD8B9D5-30E2-40a0-BF8A-30F3F57ECDF6}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {F6C32C49-1469-45c0-B70F-4938CA75EED3} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
   - name: "9.11.1.2"
     guid: "{50CEA6A4-DA8F-4c44-9025-0E489BDDC247}"
     type: "Requirement"
@@ -9923,6 +9937,11 @@ elements:
       The system shall be able to support the Freight Transport Operations Manager to establish an itinerary of one, or more, journey segments for different sets of Freight Transport Load Items.
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {86AF2B89-EAB1-4d4f-946B-A793682ABE8B} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F5.14.17 Prepare and Amend Trip Plans"  # {3DE104D8-EB58-4c15-AC59-83BF85D30CF4} → {635F7A9D-F419-43a6-A58C-CD756C0AA250}
+      - "Association «served by» → F8.4.3 Provide Freight Transport Operations Manager Interface"  # {F46BA9BF-2000-4664-AD5F-E835E2E6BA66} → {8FBDF54B-6B59-4624-BAA2-0843DE946DB2}
+      - "Association «served by» → F8.4.4 Prepare Freight Transport Execution Plan for Implementation"  # {D393B59A-0F7D-4fea-956E-554368C1D400} → {0E77F27F-D215-45d0-B051-5C6E61E59127}
+      - "Association «served by» → F8.5.2 Collect FTEP Data from FTOM and MMS"  # {F008ED8B-08A0-41ff-B1CD-3C87506CD6EC} → {3A01549B-EA04-4e49-B86F-C136E05EA085}
+      - "Association «served by» → F8.5.3 Prepare FTEP"  # {D79F5216-AA2E-4bcd-B35D-014B957A352B} → {7E0E965E-C17C-49d9-8629-C35CBB49EDE3}
   - name: "9.11.1.3"
     guid: "{41CA4238-0A3A-4d25-925B-4030F0B608EC}"
     type: "Requirement"
@@ -9934,6 +9953,8 @@ elements:
       The system shall be able to support the Freight Transport Operations Manager to produce Freight Transport Execution Plans that conform to the relevant road network management policies.
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {03D75E9C-7ABD-47f8-A8EC-E9D41688A747} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F8.4.2 Manage Freight Transport Execution Plan Store"  # {FCDC14CF-71BC-466d-9777-DFE50FCD4E8C} → {C9CF0B31-8844-4a24-A819-7403DB01B47A}
+      - "Association «served by» → F8.4.3 Provide Freight Transport Operations Manager Interface"  # {F86321B2-A3DA-4a6e-BF83-C5A3084FC7C7} → {8FBDF54B-6B59-4624-BAA2-0843DE946DB2}
   - name: "9.11.1.4"
     guid: "{B079E354-B8F2-4b98-B097-A049412E8F2B}"
     type: "Requirement"
@@ -9945,6 +9966,9 @@ elements:
       The system shall enable the Freight Transport Operations Manager to access to the facilities that manage the use of Freight Terminal Areas, and for their use to be specified in a Freight Transport Execution Plan.
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {9F4CBA6C-D155-4ee8-8B2C-2B070FA7EC2E} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F8.4.4 Prepare Freight Transport Execution Plan for Implementation"  # {F08AF042-9E00-43e3-B695-FCE4A0BC871C} → {0E77F27F-D215-45d0-B051-5C6E61E59127}
+      - "Association «served by» → F8.4.5 Manage Freight Terminal Area Facilities Data Store"  # {1943AA4E-5A00-4ef2-A69F-C4AF635F269F} → {0456D091-B898-4d09-9584-386EAA411963}
+      - "Association «served by» → F8.5.3 Prepare FTEP"  # {5F07ED9E-CBE4-4cb1-AFE9-CE724557D48B} → {7E0E965E-C17C-49d9-8629-C35CBB49EDE3}
   - name: "9.11.1.5"
     guid: "{9CC2B628-F45B-4507-BC20-69B2E069C35A}"
     type: "Requirement"
@@ -9956,6 +9980,8 @@ elements:
       The system shall enable the Freight Terminal Area(s) identified in a Freight Transport Execution Plan to be booked once the implementation of the Plan commences, and for the expected times of arrival and/or departure to be amended.
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {502E85C3-996F-436f-B2E2-0C779B980B8D} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F8.4.4 Prepare Freight Transport Execution Plan for Implementation"  # {1283BE76-9256-43d8-B176-BDCEB443AB89} → {0E77F27F-D215-45d0-B051-5C6E61E59127}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {F5FC0E41-1666-462d-9CDA-75643C75C8F6} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
   - name: "9.11.1.6"
     guid: "{7CEBA355-23A2-4178-BC45-ACE85F9644B0}"
     type: "Requirement"
@@ -9967,6 +9993,12 @@ elements:
       The system shall be able to obtain current and predicted road network and traffic status information to support the planning of a Freight Transport Execution Plan.
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {91C06599-7444-4484-A2D0-44AFAC525C16} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F3.1.1.14 Manage Urban Traffic Data"  # {0D6E04F5-E257-4bc1-B7E2-95348C00AE2E} → {187E4725-12EA-4e77-AE1D-58ACA792603E}
+      - "Association «served by» → F3.1.1.9 Output Urban Traffic Data"  # {6B6F9600-153E-43ac-A253-ED4D3C846352} → {A9F26532-4DEE-4160-8FFC-160BBFB3F99F}
+      - "Association «served by» → F3.1.2.16 Manage Inter-urban Traffic Data"  # {1D01AEC6-7AA4-48cf-BDB1-132E7B4BF230} → {DD1AAAD2-C517-4a09-9870-B5AE46CB755B}
+      - "Association «served by» → F3.1.2.9 Output Inter-urban Traffic Data"  # {093EAD80-0E50-4ccf-9655-1FFEE0D80A80} → {91513F36-97D3-423b-983C-23BC43DED946}
+      - "Association «served by» → F3.1.6.6 Process Traffic Prediction Results"  # {A08AE6FB-2199-422e-93F2-878BF349FA3D} → {162FF200-91C6-441a-927B-4B89626DA443}
+      - "Association «served by» → F8.5.1 Collect Road Network Data"  # {699023A5-37C6-428e-8DE7-A5656731D457} → {3BCBC290-332B-4aa6-A554-FB6C4DFAE8BD}
   - name: "9.11.1.7"
     guid: "{E0D33EBD-6329-475c-8176-8C4F8A329BD8}"
     type: "Requirement"
@@ -9978,6 +10010,9 @@ elements:
       The system shall be able to provide geographic information specifically relevant to freight transport execution measures (e.g. to avoid unsuitable roads, where possible).
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {D404BA46-ECA1-461d-A732-241390D4F96F} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F3.1.1.6 Manage Urban Road Static Data"  # {CABE0130-12AA-42b8-80F9-4ABCC09CBED4} → {F7014D36-DDB1-4cfd-AD72-DFF4FFDA51CE}
+      - "Association «served by» → F3.1.2.6 Manage Inter-urban Static Road Data"  # {CA525E2E-4C92-41b4-BBAB-2392068CAC98} → {3D41853C-FF9F-4fbd-8CDD-CA711AA7F552}
+      - "Association «served by» → F8.5.1 Collect Road Network Data"  # {85F9DEF1-F1AA-4d17-B668-067081238A97} → {3BCBC290-332B-4aa6-A554-FB6C4DFAE8BD}
   - name: "9.11.1.8"
     guid: "{1AC3E21C-4311-4d0d-A127-F53D7F63F3E4}"
     type: "Requirement"
@@ -9989,6 +10024,8 @@ elements:
       The system shall be able to provide information to support the planning of a Freight Transport Execution Plan for non-standard, e.g. dangerous or overweight, cargo.
     links:
       - "Association «belongs to» → 9.11.1 Plan and Prepare Freight Transport Operations"  # {876E1D0F-E453-4660-A04A-6051858C8BB9} → {9386C1CB-FC14-4556-AB24-D4DFB1436750}
+      - "Association «served by» → F8.4.1 Provide Freight Transport User Interface"  # {5026E7A1-AA40-4741-80C5-EFA376E47422} → {6983F8F3-33BD-4e31-A9FB-DB14981B86DB}
+      - "Association «served by» → F8.4.5 Manage Freight Terminal Area Facilities Data Store"  # {71FD2E34-1275-4385-AF14-50D3045FB451} → {0456D091-B898-4d09-9584-386EAA411963}
   - name: "9.11.1.9"
     guid: "{535F2E8E-F903-4222-B4C1-AFC2262E90F7}"
     type: "Requirement"
@@ -10012,6 +10049,8 @@ elements:
       The system shall be able to support the Freight Vehicle Driver with suitable navigation information about the route(s) to be followed for the road-based part(s) of the Freight Transport Execution Plan.
     links:
       - "Association «belongs to» → 9.11.2 Manage Transport Operation"  # {C901EC93-9AAC-4c6f-BBB1-C6AF2B7427EB} → {C83729F1-2C83-4ca8-AB9B-7E3227AECE0A}
+      - "Association «served by» → F8.6.1 Implement FTEP"  # {0692822A-C55A-43a5-AEA2-0A8F77523E23} → {510B21B5-5C4B-43ec-A42D-BAF28FD4E528}
+      - "Association «served by» → F8.6.3 Provide Freight Vehicle Driver Interface"  # {5213F91F-CB57-4d10-97D7-9836CCB9270B} → {65F5CC11-C577-45fc-BC18-4DB4BCA41E0A}
   - name: "9.11.2.2"
     guid: "{EFA8A173-3EF9-444c-882F-DDE1532EF800}"
     type: "Requirement"
@@ -10023,6 +10062,8 @@ elements:
       The system shall be able to support the Freight Vehicle Driver with information about the conditions on the route ahead.
     links:
       - "Association «belongs to» → 9.11.2 Manage Transport Operation"  # {3BD68727-58F1-43d6-94D8-DAFED8B44813} → {C83729F1-2C83-4ca8-AB9B-7E3227AECE0A}
+      - "Association «served by» → F8.6.1 Implement FTEP"  # {47C140F1-5523-45f1-9998-226F0308899F} → {510B21B5-5C4B-43ec-A42D-BAF28FD4E528}
+      - "Association «served by» → F8.6.2 Monitor FTEP Implementation"  # {E6C7A733-D144-41e9-A1DB-38C814A07AF9} → {D320C8CB-7271-40f3-9C39-963E76B15D5B}
   - name: "9.11.2.3"
     guid: "{D804D465-C4CF-48d6-9813-F5B48BB3ECA7}"
     type: "Requirement"
@@ -10034,6 +10075,8 @@ elements:
       The system shall be able to provide the Freight Transport Operation Manager with information on the use of Freight Terminal Areas.
     links:
       - "Association «belongs to» → 9.11.2 Manage Transport Operation"  # {31EF4BB1-DADE-4e54-BFB1-797FA0840058} → {C83729F1-2C83-4ca8-AB9B-7E3227AECE0A}
+      - "Association «served by» → F8.6.5 Provide FTOM Interface for FTEP Monitoring"  # {530B3FF0-D1FD-45df-841C-3AFD432FD93A} → {8AD8B9D5-30E2-40a0-BF8A-30F3F57ECDF6}
+      - "Association «served by» → F8.7.3 Evaluate FTEP Implementation"  # {D9B628E7-9AB4-41a6-9DDD-D9FFD8DF58AB} → {F0EF1DD1-012D-4a7d-BF47-C8E4608ECCFB}
   - name: "9.11.2.4"
     guid: "{672CE02F-7CA9-45a0-A366-EA83B2B0679C}"
     type: "Requirement"
@@ -10045,6 +10088,8 @@ elements:
       The system shall be able to support the exchange of messages (text and audio) between the Freight Transport Operations Manager and the Freight Vehicle Driver.
     links:
       - "Association «belongs to» → 9.11.2 Manage Transport Operation"  # {483DC629-37C9-41ce-8A48-43F633311358} → {C83729F1-2C83-4ca8-AB9B-7E3227AECE0A}
+      - "Association «served by» → F8.6.3 Provide Freight Vehicle Driver Interface"  # {6DC6850D-ADA0-42eb-8C69-20FBA90E96B1} → {65F5CC11-C577-45fc-BC18-4DB4BCA41E0A}
+      - "Association «served by» → F8.6.5 Provide FTOM Interface for FTEP Monitoring"  # {9FB2CE88-BC92-4b29-87F3-59BF1D796429} → {8AD8B9D5-30E2-40a0-BF8A-30F3F57ECDF6}
   - name: "9.11.2.5"
     guid: "{D211DDC7-CBB7-4d6a-8885-DEF0777E345E}"
     type: "Requirement"
@@ -10056,6 +10101,8 @@ elements:
       The system shall be able to monitor the passage of the Freight Vehicle, together with any current or predicted deviations or delays, and advise the Freight Vehicle Driver when there is likely to be a deviation from the planned correct driving hours.
     links:
       - "Association «belongs to» → 9.11.2 Manage Transport Operation"  # {12800980-5EED-45b2-8E33-A78BA01A3005} → {C83729F1-2C83-4ca8-AB9B-7E3227AECE0A}
+      - "Association «served by» → F8.6.1 Implement FTEP"  # {BAF04B14-156D-4745-ABB9-1EAC1FFAD700} → {510B21B5-5C4B-43ec-A42D-BAF28FD4E528}
+      - "Association «served by» → F8.6.3 Provide Freight Vehicle Driver Interface"  # {BD7BB3F9-9703-4def-92CE-D353A1BD0A9E} → {65F5CC11-C577-45fc-BC18-4DB4BCA41E0A}
   - name: "9.11.2.6"
     guid: "{358C0159-F730-4c8d-9234-1798CB43FE83}"
     type: "Requirement"
@@ -10067,6 +10114,8 @@ elements:
       The system shall be able to monitor the passage of the Freight Vehicle, together with any current or predicted deviations or delays, and advise the Freight Transport Operations Manager when there is likely to be a deviation from the planned time schedule.
     links:
       - "Association «belongs to» → 9.11.2 Manage Transport Operation"  # {6A472BF8-83D1-4e31-A630-4AEA79EA4693} → {C83729F1-2C83-4ca8-AB9B-7E3227AECE0A}
+      - "Association «served by» → F8.4.3 Provide Freight Transport Operations Manager Interface"  # {E7E08A9E-65F3-480b-82F5-0BED28F1DC85} → {8FBDF54B-6B59-4624-BAA2-0843DE946DB2}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {0B4853E7-578E-42bf-B458-E95D7678CCDB} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
   - name: "9.11.2.7"
     guid: "{489A4FF9-CA6E-4659-88EB-8CD5284BBE75}"
     type: "Requirement"
@@ -10078,6 +10127,8 @@ elements:
       The system shall enable the Freight Transport Operations Manager to initiate the creation of a revised Freight Transport Execution Plan in the event that the current plan is no longer suitable.
     links:
       - "Association «belongs to» → 9.11.2 Manage Transport Operation"  # {22BCDBDC-D0CB-4093-BB02-F910988D5358} → {C83729F1-2C83-4ca8-AB9B-7E3227AECE0A}
+      - "Association «served by» → F8.4.2 Manage Freight Transport Execution Plan Store"  # {7FAC3ACD-A260-45fa-8BD4-6BB2F454D6DA} → {C9CF0B31-8844-4a24-A819-7403DB01B47A}
+      - "Association «served by» → F8.6.5 Provide FTOM Interface for FTEP Monitoring"  # {54705EC2-03FC-4ddd-96F0-AC357C5771E7} → {8AD8B9D5-30E2-40a0-BF8A-30F3F57ECDF6}
   - name: "9.11.2.8"
     guid: "{5A265EB7-AED5-4dfb-ADC5-EEA18DD7ECAD}"
     type: "Requirement"
@@ -10089,6 +10140,9 @@ elements:
       The system shall be able to record the route taken by the Freight Vehicle as it travels on the road network, and to store the route taken for later downloading by the Freight Transport Operations Manager.
     links:
       - "Association «belongs to» → 9.11.2 Manage Transport Operation"  # {17FA58F8-2D29-4835-8B38-5CEEEC40FC54} → {C83729F1-2C83-4ca8-AB9B-7E3227AECE0A}
+      - "Association «served by» → F8.7.1 Collect Data from Freight Vehicle"  # {35CF4E04-2840-4f79-8FC9-BDEBEC42D055} → {6BE61F07-B5AB-40d5-8408-51434FE8E9D0}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {D3589211-E976-4a45-B009-62C6F2BDF553} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
+      - "Association «served by» → F8.7.3 Evaluate FTEP Implementation"  # {0EBF79AA-7ECC-4aaf-8842-B16FDB8D8336} → {F0EF1DD1-012D-4a7d-BF47-C8E4608ECCFB}
   - name: "9.11.2.9"
     guid: "{90EF1935-D974-4740-91B6-D0994428A7A5}"
     type: "Requirement"
@@ -10100,6 +10154,9 @@ elements:
       The system shall be able to the route taken by the Freight Vehicle as it travels on the road network, and to send this information to the Freight Transport Operations Manager at regular intervals.
     links:
       - "Association «belongs to» → 9.11.2 Manage Transport Operation"  # {8FDD275F-2711-40eb-8621-2042449E02E7} → {C83729F1-2C83-4ca8-AB9B-7E3227AECE0A}
+      - "Association «served by» → F8.6.5 Provide FTOM Interface for FTEP Monitoring"  # {8439973F-C1A0-4fc0-94A8-A71822E10BF4} → {8AD8B9D5-30E2-40a0-BF8A-30F3F57ECDF6}
+      - "Association «served by» → F8.7.1 Collect Data from Freight Vehicle"  # {CCCBCD32-ECC6-40fe-BB09-2555C3C71959} → {6BE61F07-B5AB-40d5-8408-51434FE8E9D0}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {4A8BF8A5-05E5-482d-9E49-8D41C1538192} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
   - name: "9.11.3.1"
     guid: "{94DF8049-83F2-4804-A9A1-D847F22A399D}"
     type: "Requirement"
@@ -10111,6 +10168,8 @@ elements:
       The system shall be able to store information (e.g. by the Freight Vehicle Driver) from the current operation for use in later operations (e.g. road works, access to and in Freight Terminal Areas).
     links:
       - "Association «belongs to» → 9.11.3 Monitor Transport Operation"  # {ACFE7024-D700-43e3-AB8B-E27C49B3D989} → {27F7C00E-551B-42d4-896D-4816963C50B9}
+      - "Association «served by» → F8.6.3 Provide Freight Vehicle Driver Interface"  # {BE91E918-BF64-4861-905D-2D2D5B10DC31} → {65F5CC11-C577-45fc-BC18-4DB4BCA41E0A}
+      - "Association «served by» → F8.7.3 Evaluate FTEP Implementation"  # {BFA9AE85-089E-4d6b-944B-0C0E20D048A0} → {F0EF1DD1-012D-4a7d-BF47-C8E4608ECCFB}
   - name: "9.11.3.2"
     guid: "{18A9EF1C-7C49-4fd7-88DA-BAD892A85955}"
     type: "Requirement"
@@ -10122,6 +10181,8 @@ elements:
       The system shall be able to monitor the condition (e.g. temperature, humidity, mechanical integrity) of the Freight Vehicle and report it to the Freight Vehicle Driver.
     links:
       - "Association «belongs to» → 9.11.3 Monitor Transport Operation"  # {38FA614E-1F6E-4308-A9A5-4A1949A4B57B} → {27F7C00E-551B-42d4-896D-4816963C50B9}
+      - "Association «served by» → F8.7.1 Collect Data from Freight Vehicle"  # {C5A9DD91-2BBC-4ad0-B2AE-21966715C67C} → {6BE61F07-B5AB-40d5-8408-51434FE8E9D0}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {627B91B3-602E-4abc-9066-C0A52112AFE1} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
   - name: "9.11.3.3"
     guid: "{894A506E-B7DE-416c-802F-22303FBF1679}"
     type: "Requirement"
@@ -10133,6 +10194,8 @@ elements:
       The system shall enable the Freight Vehicle Driver to report events to the Freight Transport Operations Manager.
     links:
       - "Association «belongs to» → 9.11.3 Monitor Transport Operation"  # {1A36134E-465E-4c46-9B65-E9CFEA1B386F} → {27F7C00E-551B-42d4-896D-4816963C50B9}
+      - "Association «served by» → F8.6.1 Implement FTEP"  # {2CB8ED4F-E4FE-46c8-8A94-4DF27502B3B5} → {510B21B5-5C4B-43ec-A42D-BAF28FD4E528}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {0DDB9092-0BFF-4055-B5E7-1618C307C055} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
   - name: "9.11.3.4"
     guid: "{B300863B-966B-4fbd-AC98-7D9C9426A3C8}"
     type: "Requirement"
@@ -10144,6 +10207,9 @@ elements:
       The system shall be able monitor and store the behaviour of the Freight Vehicle Driver, e.g. vehicle speed, for later downloading by the Freight Transport Operations Manager.
     links:
       - "Association «belongs to» → 9.11.3 Monitor Transport Operation"  # {68B34E73-3846-42d2-BB78-92099A0DC46A} → {27F7C00E-551B-42d4-896D-4816963C50B9}
+      - "Association «served by» → F8.7.1 Collect Data from Freight Vehicle"  # {0F696632-975E-4b29-ABE4-1EE7320B4C9A} → {6BE61F07-B5AB-40d5-8408-51434FE8E9D0}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {E3041E75-052C-411d-A87D-2F803406193F} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
+      - "Association «served by» → F8.7.3 Evaluate FTEP Implementation"  # {D48E4D34-2887-4a3f-886A-01B293C399C4} → {F0EF1DD1-012D-4a7d-BF47-C8E4608ECCFB}
   - name: "9.5.6 Hazardous Goods Vehicle Management"
     guid: "{433859FB-AAB9-4946-8EDD-86ED44C12072}"
     type: "Requirement"
@@ -10924,6 +10990,7 @@ elements:
     links:
       - "Association «belongs to» → 9.10.1 Manage Customer Requirements"  # {27A27FE2-0B14-488d-B2E7-F0C2051846C0} → {8D22560C-2FE7-492e-AB64-A607C1BFB6D3}
       - "Association «served by» → F8.4.1 Provide Freight Transport User Interface"  # {E826B373-E200-498e-9685-64111B84A561} → {6983F8F3-33BD-4e31-A9FB-DB14981B86DB}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {F0056EE1-F944-4863-A648-442FA2339C68} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
   - name: "1.13 User Friendliness"
     guid: "{4286D967-DA09-447f-92EC-79D0677F6852}"
     type: "Requirement"
@@ -10944,6 +11011,7 @@ elements:
     links:
       - "Association «belongs to» → 9.10.1 Manage Customer Requirements"  # {12060F49-A584-4178-8A77-71A5CC34554F} → {8D22560C-2FE7-492e-AB64-A607C1BFB6D3}
       - "Association «served by» → F8.4.1 Provide Freight Transport User Interface"  # {B5BF9285-EA6C-4efc-A67B-F08CA6013859} → {6983F8F3-33BD-4e31-A9FB-DB14981B86DB}
+      - "Association «served by» → F8.7.2 Calculate FTEP Implementation Status"  # {876C523E-A525-45d0-8C31-CE7F6DBDB850} → {351B4E2D-FC21-4b86-B2C7-FD2524C0030A}
   - name: "1.14 Special Needs"
     guid: "{C79E3B93-8D47-4b61-AAAA-D6E9E8614B53}"
     type: "Requirement"

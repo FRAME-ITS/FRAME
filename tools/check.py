@@ -17,6 +17,8 @@ Conventions (FRAME Repository V5.2):
   «contains»   Association   LL data flow → Information Object (→ Data Object); Application → LL function / data store / physical flow
   «served by» Association     User Need → low-level function
   «belongs to» Association    part → whole  (User Need → User Need Topic → User Need Service → User Need Group)
+  FRAME Repository: User Need and function only by «served by» (User Need → low-level function); «component of» never
+  between a data flow and a function; plain UML links between FRAME elements are reported as warnings (2026-12-21)
 """
 import sys, os, sqlite3
 from collections import defaultdict, Counter
@@ -31,7 +33,7 @@ ENDPOINT = set(FUNC) | {'FRAME_Terminator', 'FRAME_Datastore'}
 UN = {'FRAME_User_Need': 0, 'FRAME_User_Need_Topic': 1, 'FRAME_User_Need_Service': 2, 'FRAME_User_Need_Group': 3}
 ISSUE = {'dangling': '', 'self-reference': '#62', 'in-out': '#69', 'componentof': '#80, #81', 'generalization': '#79',
          'servedby': '', 'belongsto': '#16', 'subterminator': '#68', 'contains': '', 'stereotype-spelling': '#86', 'unused-flow': '#76', 'function-flows': '', 'function-parent': '',
-         'context-diagram': '#91', 'duplicate': '', 'release-hygiene': ''}
+         'context-diagram': '#91', 'duplicate': '', 'release-hygiene': '', 'uml-link': ''}
 norm = lambda s: (s or '').lower().replace(' ', '')
 
 
@@ -95,6 +97,15 @@ def main(argv):
             R('generalization', f'Generalization {label(s)} → {t["name"]}: data flows are linked by «component of»')
         if s['st'] == 'FRAME_User_Need' and t['st'] in FUNC and st != 'servedby':
             R('servedby', f'{label(s)} → {t["name"]} is {k["type"]} «{k["st"]}», expected Association «served by»')
+        if s['st'] in FUNC and t['st'] == 'FRAME_User_Need':
+            R('servedby', f'{label(s)} → {t["name"]} is {k["type"]} «{k["st"]}» from function to User Need, expected User Need «served by» function')
+        if st == 'servedby' and s['pkg'].startswith(REPO) and t['pkg'].startswith(REPO) and not (s['st'] == 'FRAME_User_Need' and t['st'] == 'FRAME_Low_Level_Function'):
+            R('servedby', f'«{k["st"]}» {label(s)} → {t["name"]} ({t["st"].replace("FRAME_", "")}): «served by» links a User Need to a low-level function')
+        if st == 'componentof' and ((s['st'] in FLOW) != (t['st'] in FLOW)) and (s['st'] in FUNC or t['st'] in FUNC):
+            R('componentof', f'«{k["st"]}» {label(s)} → {t["name"]}: «component of» links a data flow to a data flow and a function to a function')
+        if not k['st'] and k['type'] in ('Aggregation', 'Association', 'Assembly', 'Abstraction', 'Usage', 'Dependency', 'Realisation') \
+                and s['pkg'].startswith(REPO) and t['pkg'].startswith(REPO) and s['st'].startswith('FRAME_') and t['st'].startswith('FRAME_'):
+            W('uml-link', f'plain UML {k["type"]} {label(s)} → {t["name"]}: FRAME elements are linked by FRAME relationships')
     for n, variants in spelling.items():
         if len(variants) > 1:
             W('stereotype-spelling', 'connector stereotype written in ' + str(len(variants)) + ' ways: '

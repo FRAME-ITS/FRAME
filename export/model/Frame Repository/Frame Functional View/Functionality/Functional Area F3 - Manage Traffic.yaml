@@ -1144,7 +1144,6 @@ elements:
       - "Association «IN» → mt_urban_strategies_for_long-term"  # {612D48C1-7E03-4c28-87B9-D17448585DF0} → {2C5E5DC3-BC3F-426f-AF0F-75B8E9CC8DAE}
       - "Association «IN» → mt_urban_traffic_long-term_prediction_data"  # {B268C01A-D253-4350-9F75-6D2210F1EA52} → {DC9984EE-34BA-4b7b-A018-99804B702963}
       - "Association «IN» → tesp.ttip_forecast_traffic_conditions_data"  # {471785A1-7D6F-41d9-9BDC-A014B6FE67F1} → {D490431D-0C5C-4668-B0C5-F8B0075ED1F1}
-      - "Association «belongs to» → 9.11.1.6"  # {A08AE6FB-2199-422e-93F2-878BF349FA3D} → {7CEBA355-23A2-4178-BC45-ACE85F9644B0}
   - name: "F3.1.7 Provide Traffic Management for Tunnels"
     guid: "{D328D434-5896-4fb1-9399-1446B46AA837}"
     type: "Activity"
@@ -1693,9 +1692,6 @@ elements:
       This High-level Function shall provide the facilities needed to control traffic using the urban road network.  It shall be possible for the traffic to be controlled using indications that may be commands to stop and go, or messages asking that certain other actions are taken, e.g. divert to alternative route.  Thus the output of the commands shall be possible through devices providing single or multiple indications, and/or text messages.  The Function shall include facilities that enable priority to be given to selected road users both at individual points and on routes through the road network.  The operation of output Functions shall be monitored and incorrect responses reported.
     links:
       - "Aggregation «component of» → F3.1.1 Provide Urban Traffic Management"  # {80139962-3A54-49c2-9ECA-B2D03243605E} → {F2989AC8-51A0-4913-B32E-0D5E048A4788}
-      - "Association → F3.1.1.5.11 Monitor Access to Urban Zones"  # {B553B2FC-30FD-448a-8FC2-C8068B10596D} → {E68E87F7-7F1C-4a9f-84D9-3847A5A8FAB0}
-      - "Association → F3.1.1.5.12 Prevent Access to Urban Zones"  # {3016D76C-46EB-410d-A920-5AF81830099F} → {A3F892F5-EBA3-4780-9D26-031E08CAAA8B}
-      - "Association → F3.1.1.5.21 Send Messages to Approaching Urban Vehicles"  # {ED8A837C-6F44-4679-B6C3-7B3B0EFE2E22} → {2D52A5A7-314A-46cd-A604-532926B4A246}
       - "Association «IN» → fmms.mmc-urban_crossing_command"  # {39CB33A8-0378-42c1-8601-506F402E3BD2} → {AD6488D6-CAE0-471d-A000-70EE2F2BC85C}
       - "Association «IN» → fmms.mmc-urban_crossing_information"  # {2D5A5913-2504-41fa-9D34-2C9A6ECD0DD7} → {3290E9AD-BCCB-454c-959B-6452BD2BF8B9}
       - "Association «IN» → fo.rno-urban_road_static_network_data"  # {7A9AB98E-DCB7-4569-B286-46E6B217F380} → {4FA5B85E-C8B6-40b9-96E7-4ABD1F68EBCB}
@@ -1825,7 +1821,6 @@ elements:
       - "Association «IN» → mt_inter-urban_static_data_for_traffic_conditions"  # {089CB5D5-C654-49f4-9D79-63AD63F2F146} → {61DDCCD0-523D-4845-9E15-D8AB2157CFF5}
       - "Association «IN» → mt_inter-urban_static_data_update"  # {5A0BBA61-F6D0-4b53-9016-7B2B92604271} → {62F638FD-0642-446b-8559-31CBD36B07B5}
       - "Association «IN» → mt_operator_inter-urban_road_static_data_response"  # {45914E57-7C43-430a-BA54-C244413A6E2D} → {028DD95F-B024-4ca7-92C4-36F383E5B9A5}
-      - "Association «belongs to» → 9.11.1.7"  # {CA525E2E-4C92-41b4-BBAB-2392068CAC98} → {E0D33EBD-6329-475c-8176-8C4F8A329BD8}
   - name: "F3.2.6 Assess Incidents and Devise Responses"
     guid: "{E7385835-A669-4853-8BCC-770578F75E6D}"
     type: "Activity"
@@ -1976,7 +1971,6 @@ elements:
       - "Association «IN» → mt_urban_static_data"  # {649E96AD-5D7B-4c08-A131-9B97D45269FD} → {206E6694-091E-4606-A58D-FC4EA7865104}
       - "Association «IN» → mt_urban_static_data_for_traffic_conditions"  # {63C2412C-E83D-4980-88D7-15CD00E1D36C} → {70D8C957-E741-49ce-85C2-1A2324F386C7}
       - "Association «IN» → mt_urban_static_data_update"  # {0875F13A-B2CF-4e48-8233-15E08BF5D346} → {C142EBFB-24F1-4075-84E2-A590DE9988E5}
-      - "Association «belongs to» → 9.11.1.7"  # {CABE0130-12AA-42b8-80F9-4ABCC09CBED4} → {E0D33EBD-6329-475c-8176-8C4F8A329BD8}
   - name: "F3.1.2.8 Collect Inter-urban Data from Vehicles"
     guid: "{DB7075B2-63F4-40df-9ACD-32E312D452D6}"
     type: "Activity"
@@ -2156,7 +2150,6 @@ elements:
       - "Association «IN» → mt.ptja_inter-urban_network_perturbations"  # {9F2E4B50-231B-4450-BCBB-37793B673396} → {EE509844-3F08-4f56-BCBF-A6273CC30031}
       - "Association «IN» → tesp.b-inter-urban_traffic_data"  # {DD00E9DC-513C-440b-BC72-EE19AA632090} → {C7D57C62-7D19-4f6f-B669-E7F7189AAA89}
       - "Association «IN» → tesp.ttip-inter-urban_traffic_data"  # {A9D3D982-7BB5-4d28-99AC-747724ED0D3F} → {551D105F-AFE3-4ed2-A7E8-B23210F707C4}
-      - "Association «belongs to» → 9.11.1.6"  # {093EAD80-0E50-4ccf-9655-1FFEE0D80A80} → {7CEBA355-23A2-4178-BC45-ACE85F9644B0}
   - name: "F3.2.8 Send Incident Details to Others"
     guid: "{6057BDEA-2822-45ca-A68C-DFB4F155772D}"
     type: "Activity"
@@ -2285,7 +2278,6 @@ elements:
       - "Association «IN» → mt.ptja_urban_network_perturbations"  # {ACD91288-360D-45f9-8C51-BAA7BC6F83F0} → {4570B2EC-EA5C-4234-83A6-ECF4AD8ED8D2}
       - "Association «IN» → tesp.b-urban_traffic_data"  # {7F27FBE2-07A9-492c-A68A-9E7A43592300} → {D39C1ACB-8300-4107-AC42-24DD1A635C8F}
       - "Association «IN» → tesp.ttip-urban_traffic_data"  # {03F25B2E-F08F-4ed4-8713-5D8BC85878A0} → {57918552-1532-40f6-9546-169208A1409B}
-      - "Association «belongs to» → 9.11.1.6"  # {6B6F9600-153E-43ac-A253-ED4D3C846352} → {7CEBA355-23A2-4178-BC45-ACE85F9644B0}
   - name: "F3.1.2.10 Collect Inter-urban Traffic Data"
     guid: "{2A37A728-44A1-4e4d-986A-842EDDBD5DD5}"
     type: "Activity"
@@ -2920,7 +2912,6 @@ elements:
       This High-level Function shall be responsible for the actual output of messages and that status of signs that can be seen by Drivers using all or part(s) of the inter-urban road network.  It shall be able to use these messages and signs to manage the use if the inter-urban road network by Vehicles.  This shall include restricting the use of lane, setting speed limits, assigning particular types of Vehicles to particular lanes and other measures that will help to optimise and improve the efficiency with which the inter-urban road network is used, as well as reducing the impact of Vehicles on the environment.  The Function shall enable the current strategies to be temporarily overridden in order that Emergency Vehicles can be given green waves, or part(s) of the inter-urban road network can be "coned" off to enable the Emergency Services to respond to incidents.    If a Vehicle violates one or more of any mandatory messages and/or sign states, it shall be possible for its details to be sent to the functionality that will forward them to the Law Enforcement Agency.  It shall also be possible for the Road Network Operator to have access to the functionality to both monitor what messages and sign states are being output and to override some or all of those outputs if necessary.
     links:
       - "Aggregation «component of» → F3.1.2 Provide Inter-urban Traffic Management"  # {1A8756BB-4E21-4ab0-BB98-E3F5FB8BCF5A} → {2EE2E618-41FE-4ac5-9413-C23D9DAF7E9E}
-      - "Association → F3.1.2.14.6 Send Messages to Approaching Inter-urban Vehicles"  # {3E0F80E3-6402-4f1d-B4F8-DCFFC89E0752} → {69EDBF36-8BA1-4601-8620-A82C6FCF84C2}
       - "Association «IN» → fo.rno-inter-urban_command_output_override"  # {7DF0DDD4-721A-4792-AC41-644B48EC1267} → {6001F213-F42C-4646-9106-0A60E9F597C0}
       - "Association «IN» → fo.rno-request_inter-urban_ouput_monitoring"  # {2AF67852-C810-4dcc-A107-85C3EED40862} → {ED55D2AB-CA59-494b-8FD6-2B4AEFAEC4D0}
       - "Association «IN» → mt.pshvs_approaching_vehicles_inter-urban_messages"  # {5FD6BF89-783A-4cda-8AA4-BC3F7BC6DAD3} → {E97124E0-93F0-4805-904F-365E4F228219}
@@ -3052,7 +3043,6 @@ elements:
       - "Association «IN» → mt_urban_traffic_data_for_output"  # {FFEBE567-A7BA-4974-97A1-4CC633E47743} → {B2972B53-FB41-4ec1-BA6A-D6E7068E8372}
       - "Association «IN» → mt_urban_traffic_maintenance_conditions"  # {A3ADEEBF-BEC3-4f6c-BEB7-1B1511440212} → {4432C286-7C14-4c5e-A86B-BDB1C5F89951}
       - "Association «IN» → tors.utms-urban_data_updates"  # {A9592E51-1589-4e48-9FA7-C0488E1D484C} → {CB6FC93B-EC95-4bdf-B498-29A933472D20}
-      - "Association «belongs to» → 9.11.1.6"  # {0D6E04F5-E257-4bc1-B7E2-95348C00AE2E} → {7CEBA355-23A2-4178-BC45-ACE85F9644B0}
   - name: "F3.1.1.5.21 Send Messages to Approaching Urban Vehicles"
     guid: "{2D52A5A7-314A-46cd-A604-532926B4A246}"
     type: "Activity"
@@ -3219,7 +3209,6 @@ elements:
       - "Association «IN» → mt_load_inter-urban_traffic_data"  # {633FE1BC-8E68-41e3-ABE4-9E2F81CE4931} → {A441CC18-76FF-4064-9A79-E253CFE02CCE}
       - "Association «IN» → mt_requested_current_inter-urban_traffic_data"  # {0C6B3254-9E15-46af-9DF5-33CA73C63605} → {1AB02DCF-2DDE-47c3-A9A4-1738018EA5A4}
       - "Association «IN» → tors.iutms-inter-urban_data_updates"  # {E351E7E7-08ED-4570-9030-672CEA87AFFE} → {09C4AF29-5E5D-4a05-91BD-851932BB4751}
-      - "Association «belongs to» → 9.11.1.6"  # {1D01AEC6-7AA4-48cf-BDB1-132E7B4BF230} → {7CEBA355-23A2-4178-BC45-ACE85F9644B0}
   - name: "F3.1.5.11 Manage Rest Area Booking"
     guid: "{192BCF57-D03B-4560-8511-20C702898400}"
     type: "Activity"

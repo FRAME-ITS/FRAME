@@ -3614,7 +3614,7 @@
     - "to.rno-inter-urban_static_road_data"
     - "to.rno-inter-urban_traffic_responses"
     - "tors.iutms-inter-urban_traffic_management_strategy"
-- name: "DFD F3.1.2.14 Implement Inter-urban Management Traffic Strategy"
+- name: "DFD F3.1.2.14 Implement Inter-urban Traffic Management Strategy"
   guid: "{6AEFE892-9A40-408d-BC05-3AE8D2A0A1D6}"
   package: "Frame Repository/Frame Functional View/Functionality/Functional Area F3 - Manage Traffic"
   type: "Logical"
