@@ -1,6 +1,6 @@
 # PR #95 – review summary
 
-For the FRAME Maintainers. This summary lets you review pull request [#95](https://github.com/FRAME-ITS/FRAME/pull/95) without Enterprise Architect and without reading 6,000 changes. It compares the model exports (`export/`, one YAML file per package) of the base `release/5.3.0` (working model 5.3-dev) with the PR head `fix/model-conventions` (b257ac1). Every number below comes from that comparison; the full list of changed links is in [`pr95_review_changes.csv`](pr95_review_changes.csv).
+For the FRAME Maintainers. This summary lets you review pull request [#95](https://github.com/FRAME-ITS/FRAME/pull/95) without Enterprise Architect and without reading 6,000 changes. It compares the model exports (`export/`, one YAML file per package) of the base `release/5.3.0` (working model 5.3-dev) with the PR head `fix/model-conventions` (53d5a5f). Every number below comes from that comparison; the full list of changed links is in [`pr95_review_changes.csv`](pr95_review_changes.csv).
 
 **What you are asked to confirm** (about 30–45 minutes):
 
@@ -13,16 +13,16 @@ The IN/OUT relabelling of data flows (category C) is decided by **TCP-2026-01** 
 
 ## 1. What changed, in numbers
 
-Links (connectors): **14,445 before → 14,303 after**. Of the links before, 8,339 are unchanged, 5,905 changed and 201 were removed; 59 were added. Elements: **5,425 → 5,394** (39 removed, 8 added; plus 31 orphaned elements without a package, which the export never contained).
+Links (connectors): **14,445 before → 14,325 after**. Of the links before, 8,339 are unchanged, 5,927 changed and 179 were removed; 59 were added. Elements: **5,425 → 5,407** (26 removed, 8 added; plus 31 orphaned elements without a package, which the export never contained).
 
 | Category | Total | FRAME Repository | C-ITS RA | eCall RA | NAP RA | National Body RA | SSTP RA | Meta-model | Toolbox profile | Test Package |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **A** Relationship name spelled the same way (meaning unchanged) | 4,898 | 4867 |  |  | 29 |  |  | 2 |  |  |
-| **B** Direction corrected to part → whole (and similar) | 332 | 133 | 93 | 20 | 39 | 17 | 13 | 8 | 9 |  |
+| **A** Relationship name spelled the same way (meaning unchanged) | 4,915 | 4868 |  |  | 45 |  |  | 2 |  |  |
+| **B** Direction corrected to part → whole (and similar) | 358 | 133 | 119 | 20 | 39 | 17 | 13 | 8 | 9 |  |
 | **C** IN/OUT of data flows – **decided by TCP-2026-01**, not part of this review | 178 | 152 |  |  | 24 |  |  | 2 |  |  |
-| **D** Plain UML link or wrong type → FRAME relationship of MDG V1.3 | 465 | 85 | 48 | 74 | 95 | 96 | 59 | 8 |  |  |
-| **E** Link moved to the element it was merged into | 32 | 13 | 13 |  | 4 |  |  | 2 |  |  |
-| **F** Links removed | 201 | 44 | 44 | 24 | 29 | 5 | 8 | 11 | 9 | 27 |
+| **D** Plain UML link or wrong type → FRAME relationship of MDG V1.3 | 470 | 85 | 48 | 74 | 100 | 96 | 59 | 8 |  |  |
+| **E** Link moved to the element it was merged into | 6 |  |  |  | 4 |  |  | 2 |  |  |
+| **F** Links removed | 179 | 30 | 44 | 24 | 21 | 5 | 8 | 11 | 9 | 27 |
 | **G** Links added | 59 | 10 | 1 |  | 6 | 5 |  | 5 | 32 |  |
 
 RA = reference architecture. The Meta-model and the Toolbox profile define the stereotypes; they are not part of the architecture content.
@@ -79,54 +79,41 @@ In the reference architectures many links between FRAME elements were plain UML 
 
 ## 3. Nothing lost
 
-### 3.1 Elements removed (39 in the export, 31 orphaned)
+### 3.1 Elements removed (26 in the export, 31 orphaned)
 
 | Element | Type | Where | Why |
 |---|---|---|---|
 | (empty) | Text | Truckparking Reference Architecture (SSTP) | text box “Comming Soon 2023-2024” removed from the SSTP landing page (commit 630ee0f) |
-| 6.5.1 National Access Point | User Need Topic | NAP Reference Architecture/01 NAP User Needs | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| 6.5.1.1 | User Need | NAP Reference Architecture/01 NAP User Needs | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| 6.5.1.2 | User Need | NAP Reference Architecture/01 NAP User Needs | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| 6.5.1.3 | User Need | NAP Reference Architecture/01 NAP User Needs | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| 6.5.1.4 | User Need | NAP Reference Architecture/01 NAP User Needs | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| 6.5.1.5 | User Need | NAP Reference Architecture/01 NAP User Needs | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| 6.5.1.6 | User Need | NAP Reference Architecture/01 NAP User Needs | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| 6.5.1.7 | User Need | NAP Reference Architecture/01 NAP User Needs | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| 6.5.1.8 | User Need | NAP Reference Architecture/01 NAP User Needs | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
 | NAP Content Consumer | Actor | NAP Reference Architecture/03 NAP Organisational View/Actors | merged into the Actor “Content Consumer” (links moved, note kept) |
 | NAP Content Provider | Actor | NAP Reference Architecture/03 NAP Organisational View/Actors | merged into the Actor “Content Provider” (links moved, note kept) |
 | NAP | Stakeholder | NAP Reference Architecture/00 NAP Motivation Layer/Stakeholders | Stakeholder merged into “NAP Operator”; its 3 links were removed because NAP Operator already has the same ones |
-| 11 C-ITS | User Need | C-ITS Reference Architecture/01 C-ITS User Needs/User Need Group | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| FRAME_User_Need Service 1 Road Safety | User Need | C-ITS Reference Architecture/01 C-ITS User Needs/User Need Service | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| FRAME_User_Need_Service 2 Traffic Efficiency | User Need | C-ITS Reference Architecture/01 C-ITS User Needs/User Need Service | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
-| FRAME_User_Need_Service 3 Driving Comfort | User Need Service | C-ITS Reference Architecture/01 C-ITS User Needs/User Need Service | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
 | DataObject | Data Object | FRAME Meta Model/FRAME_Metamodel | duplicate of Data_Object in the meta-model, merged into it |
-| 11 C-ITS | User Need Group | Frame Repository/FRAME User Needs | copy of the FRAME Repository element merged into it (user needs only once, 21.12.2026); links moved, diagrams show the FRAME Repository element |
+| 11 C-ITS | User Need Group | Frame Repository/FRAME User Needs | second, unlinked group “11 C-ITS” in the FRAME Repository, merged into the first one |
 | 20 elements `FRAME_…1`, `…2` | test instances of 19 FRAME stereotypes | Test Package | Test Package removed (self-contained test of the meta-model; kept in the git history) |
 | 31 elements without a package | functional areas, data stores, flows … named “Activity”, “Object”, “Interface” | none (EA integrity check: *Orphaned object*) | not in any diagram, no links (only EA_IMPORT_STUB had a link to itself); listed in `reports/fix_2026-11-06_orphaned_elements.md` |
 
-### 3.2 Links removed (201)
+### 3.2 Links removed (179)
 
-- 49 with one of the removed elements above (27 of them in the Test Package);
-- 54 duplicates: the same two elements stay linked by a FRAME relationship;
-- 98 links removed by a rule (sections 2.2 and 5) or by a decision (13 links Business Expectation → Mission Statement, #85) – 82 in reference architectures, meta-model and profile – and 16 in the FRAME Repository:
+- 34 with one of the removed elements above (27 of them in the Test Package);
+- 41 duplicates: the same two elements stay linked by a FRAME relationship;
+- 104 links removed by a rule (sections 2.2 and 5) or by a decision (13 links Business Expectation → Mission Statement, #85) – 88 in reference architectures, meta-model and profile – and 16 in the FRAME Repository:
 
-  - «belongsto» F8.4.1 Provide Freight Transport User Interface → F8.4.1 Provide Freight Transport User Interface
   - «componentof» td.hgvd-route_request_response → F9.4 Provide Hazardous Goods Management
-  - plain UML Association F5.15.1 Provide Detection for the Vehicle Surroundings → F5.15.3.1 Predict Host Vehicle Trajectory
-  - «Servedby» 5.3.1.2 → F1.1 Set up Contract
-  - «componentof» fo.co-request_PSAP_data_output → fo.co-PSAP_data_inputs
-  - «componentof» mt.mffo_historic_intre-urban_traffic_data → mt.mffo_historic_road_network_data
-  - «componentof» mt.mffo_historic_urban_traffic_data → mt.mffo_historic_road_network_data
-  - «componentof» mt.mffo_current_inter-urban_traffic_data → mt.mffo_current_road_network_data
-  - plain UML Association F5.15.1 Provide Detection for the Vehicle Surroundings → F5.15.5 Collect & forward local Host Vehicle conditions
-  - plain UML Association F5.15 Provide In-vehicle Detection and Analysis → F5.15.3.2 Analyse Road Situation around Host Vehicle
   - «component of» fo.co-PSAP_data_update → fo.co-PSAP_data_inputs
   - plain UML Association F5.15 Provide In-vehicle Detection and Analysis → F5.15.3.1 Predict Host Vehicle Trajectory
-  - «componentof» mt.mffo_current_urban_traffic_data → mt.mffo_current_road_network_data
-  - «Componentof» flds-psef_location_data → flds-emergency_call_location
+  - «Servedby» 5.3.1.2 → F1.1 Set up Contract
+  - plain UML Association F5.15.1 Provide Detection for the Vehicle Surroundings → F5.15.3.1 Predict Host Vehicle Trajectory
+  - «componentof» mt.mffo_historic_urban_traffic_data → mt.mffo_historic_road_network_data
   - «componentof» fd.hgvd-implement_route → F9.4 Provide Hazardous Goods Management
   - «Componentof» flds-psef_location_data → flds-emergency_vehicle_location
+  - «Componentof» flds-psef_location_data → flds-emergency_call_location
+  - «componentof» mt.mffo_historic_intre-urban_traffic_data → mt.mffo_historic_road_network_data
+  - plain UML Association F5.15 Provide In-vehicle Detection and Analysis → F5.15.3.2 Analyse Road Situation around Host Vehicle
+  - «componentof» mt.mffo_current_urban_traffic_data → mt.mffo_current_road_network_data
+  - «componentof» mt.mffo_current_inter-urban_traffic_data → mt.mffo_current_road_network_data
+  - plain UML Association F5.15.1 Provide Detection for the Vehicle Surroundings → F5.15.5 Collect & forward local Host Vehicle conditions
+  - «belongsto» F8.4.1 Provide Freight Transport User Interface → F8.4.1 Provide Freight Transport User Interface
+  - «componentof» fo.co-request_PSAP_data_output → fo.co-PSAP_data_inputs
 
   «component of» between two low-level data flows: the low-level flow is now «component of» the high-level parent instead (#80); the self-link of F8.4.1 (#62); the last fixes of section 5 (5.3.1.2 → F1.1, two flows «component of» F9.4, plain links from F5.15 / F5.15.1 to low-level functions that have their own parent).
 
@@ -162,9 +149,9 @@ In the reference architectures many links between FRAME elements were plain UML 
 | 3.4.11 Analyse Environmental Data and Implement Actions | F3.4.11 Analyse Environmental Data and Implement Actions |
 | F3.1.2.14 Implement Inter-urban Management Traffic Strategy | F3.1.2.14 Implement Inter-urban Traffic Management Strategy |
 
-Typos, missing “F” in the numbers of F3.4.x, User Need 1.1.4 → 1.2.4 (as in FRAME-NEXT D4.5) and landing-page names. Also: package “Functional Area F1 – Provide Electronic Payment **Facilties**” → “Facilities” (29 elements moved with it); stereotype corrected: FRAME_Reqirement → FRAME_Requirement, FRAME_Vision → FRAME_ITS_Vision; element type changed: “ID verification result” Data Object → Information Object, “PSAP - eCall Management Application” High Level Function → Application. One NAP element moved from `_later use` to `_later use/Information Object`.
+Typos, missing “F” in the numbers of F3.4.x, User Need 1.1.4 → 1.2.4 (as in FRAME-NEXT D4.5) and landing-page names. Also: package “Functional Area F1 – Provide Electronic Payment **Facilties**” → “Facilities” (29 elements moved with it); stereotype corrected: FRAME_Reqirement → FRAME_Requirement, FRAME_Vision → FRAME_ITS_Vision; element type changed: “ID verification result” Data Object → Information Object, “PSAP - eCall Management Application” High Level Function → Application. One NAP element moved from `_later use` to `_later use/Information Object`. In the C-ITS RA, topic 6 and the copies of group 11 and services 1–2 got their user-need stereotypes (section 5).
 
-### 3.4 Descriptions changed (15)
+### 3.4 Descriptions changed (17)
 
 Most are typos. Rows marked ⚠ change the **content** – please confirm them explicitly, together with the content decisions below.
 
@@ -173,6 +160,8 @@ Most are typos. Rows marked ⚠ change the **content** – please confirm them e
 |  | (text box) | European Intelligent Transport Systems Framework Architecture | …Intelligent Transport Systems Framework **Architecture V5**  | …Intelligent Transport Systems Framework **Architecture**  |
 |  | Truckparking Reference Architecture (SSTP) : 00_SSTP Landing Page | European Intelligent Transport Systems Framework Architecture | …Truckparking Reference Architecture **: 00_Truckparking**  | …Truckparking Reference Architecture **(SSTP) : 00_SSTP**  |
 |  | User Architecture Template : New Architecture Subset Landing Page | European Intelligent Transport Systems Framework Architecture | …User Architecture Template : **National Body**  | …User Architecture Template : **New Architecture Subset**  |
+| ⚠ | 6.5.1.1 | NAP Reference Architecture | …d and traffic information accessible to **authorised**  | …d and traffic information accessible to **all**  |
+| ⚠ | 6.5.1.2 | NAP Reference Architecture | …-urban road and traffic information for **authorised**  | …-urban road and traffic information for **all**  |
 |  | Content Consumer | NAP Reference Architecture | …tity using data listed in the Delegated **Regulations**  | …tity using data listed in the Delegated **Regulations This Generic Actor Role Content Consumer shall represent any interested entity in traffic and transport data and functions as a Terminat […]**  |
 |  | Content Provider | NAP Reference Architecture | …on services: travel information service **provider**  | …on services: travel information service **provider This Generic Actor Role Content Provider shall represent any provider of traffic and transport data. The Content Provider describes this d […]**  |
 | ⚠ | ITS_Service | FRAME Meta Model | …service as well as framework conditions. **The ITS Service is an architectural artifact that describes a value-added service provided by ITS actors in the field of transport, traffic, and mobil […]**  | …service as well as framework conditions. **The ITS Service is an architectural artifact that describes a value-added service provided by ITS actors to end-users. The added value is created by c […]**  |
@@ -216,17 +205,17 @@ Picked at random (seed 95), at least one from each category except C. For each: 
 | 7 | B | C-ITS RA | FRAME_User_Need_Topic4 IVIM Messages *(User Need Topic)* «Abstraction» 11.1.4.8 *(User Need)* | 11.1.4.8 *(User Need)* «belongs to» FRAME_User_Need_Topic4 IVIM Messages *(User Need Topic)* | – |  |
 | 8 | D | FRAME Repository | fws-environment_data_for_PT *(Low Level Data Flow)* «Generalization» fws-mpto_inputs *(High Level Data Flow)* | fws-environment_data_for_PT *(Low Level Data Flow)* «component of» fws-mpto_inputs *(High Level Data Flow)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/data-flows/fws-environment_data_for_pt/) |  |
 | 9 | D | FRAME Repository | 6.5.1.1 *(User Need)* «componentof» F3.6.4 Manage Metadata Retrieval *(Low Level Function)* | 6.5.1.1 *(User Need)* «served by» F3.6.4 Manage Metadata Retrieval *(Low Level Function)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/functions/f3/6/4/) |  |
-| 10 | D | eCall RA | PSAP organisation *(Stakeholder)* «Realisation» Processing personal Data and protect individuals *(Requirement)* | PSAP organisation *(Stakeholder)* «defines» Processing personal Data and protect individuals *(Requirement)* | – |  |
-| 11 | D | NAP RA | Data Requesting System *(Terminator)* «Usage» PDF Data to Data Requesting System *(Physical Data Flow)* | Data Requesting System *(Terminator)* «use» PDF Data to Data Requesting System *(Physical Data Flow)* | – |  |
+| 10 | D | eCall RA | PSAP organisation *(Stakeholder)* «Realisation» Answering eCall appropiately *(Requirement)* | PSAP organisation *(Stakeholder)* «defines» Answering eCall appropiately *(Requirement)* | – |  |
+| 11 | D | NAP RA | 6.5.1.2 *(User Need)* «componentof» F3.6.4 Manage Metadata Retrieval *(Low Level Function)* | 6.5.1.2 *(User Need)* «served by» F3.6.4 Manage Metadata Retrieval *(Low Level Function)* | – |  |
 | 12 | D | NAP RA | User Management Module *(Application)* «Usage» PDF Metadata and User Management *(Physical Data Flow)* | User Management Module *(Application)* «contains» PDF Metadata and User Management *(Physical Data Flow)* | – |  |
 | 13 | D | C-ITS RA | C-ITS_Service_Added_Value, standard based station *(ITS Service Added Value)* «defines» Motorway operators and city public authorities *(Stakeholder)* | C-ITS_Service_Added_Value, standard based station *(ITS Service Added Value)* «delivers value to» Motorway operators and city public authorities *(Stakeholder)* | – |  |
-| 14 | E | C-ITS RA | FRAME_User_Need_Service 3 Driving Comfort *(User Need Service)* «Abstraction» FRAME_User_Need_Topic5 SPAT/MAP Messages *(User Need Topic)* | FRAME_User_Need_Topic5 SPAT/MAP Messages *(User Need Topic)* «belongs to» FRAME_User_Need_Service 3 Driving Comfort *(User Need Service)* | – |  |
-| 15 | F | FRAME Repository | 5.3.1.2 *(User Need)* «Servedby» F1.1 Set up Contract *(High Level Function)* | (none) | – |  |
-| 16 | F | NAP RA | F3.6.4 Manage Metadata Retrieval *(Low Level Function)* «Dependency» NAP IT Provider (NIT) *(Role)* | (none) | – |  |
-| 17 | F | FRAME Repository | F3.1.1.5 Provide Urban Traffic Management Facilities *(High Level Function)* «Association» F3.1.1.5.12 Prevent Access to Urban Zones *(Low Level Function)* | (none) | – |  |
-| 18 | F | NAP RA | 6.5.1.5 *(User Need)* «belongsto» 6.5.1 National Access Point *(User Need Topic)* | (none) | – |  |
-| 19 | G | National Body RA | (none) | Guideline for operation of National Bodies *(Business Expectation)* «defines» Fulfilling National Body activities and reliabilities according to ITS directive 2010/EU/40 *(ITS Service)* | – |  |
-| 20 | G | FRAME Repository | (none) | flds-emergency_vehicle_location *(Low Level Data Flow)* «component of» From Location Data Source *(High Level Data Flow)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/data-flows/flds-emergency_vehicle_location/) |  |
+| 14 | E | NAP RA | NAP Content Provider *(Actor)* «is Type of» NAP Content Provider *(Terminator)* | Content Provider *(Actor)* «is Type of» NAP Content Provider *(Terminator)* | – |  |
+| 15 | F | FRAME Repository | fd.hgvd-implement_route *(Low Level Data Flow)* «componentof» F9.4 Provide Hazardous Goods Management *(High Level Function)* | (none) | – |  |
+| 16 | F | eCall RA | In Vehicle Data *(Datastore)* «Usage» Vehicle Environment *(Terminator)* | (none) | – |  |
+| 17 | F | FRAME Repository | fnap-mt_inputs *(High Level Data Flow)* «Componentof» fnap.cp-support_request *(Low Level Data Flow)* | (none) | [page](https://frame-its.github.io/FRAME-online/model/5.3/data-flows/fnap-cp-support_request/) |  |
+| 18 | F | NAP RA | NAP Content Consumer (CC) *(Role)* «defines» NAP Content Consumer *(Actor)* | (none) | – |  |
+| 19 | G | NAP RA | (none) | Better data visibility and usability *(Business Expectation)* «defines» Fulfilling National Access Point obligations according to ITS directive *(ITS Service)* | – |  |
+| 20 | G | Toolbox profile | (none) | FRAME_ITS_Business_Process *(stereotype)* «stereotyped relationship» FRAME_ITS_Business_Process *(stereotype)* | – |  |
 
 
 ## 5. Last fixes (21.12.2026) and what is left
@@ -243,11 +232,13 @@ Preparing this summary showed links that broke the conventions but were not test
 
 New rules in `check.py` (errors in the FRAME Repository): a link between a function and a User Need is only User Need «served by» low-level function; «component of» never links a data flow to a function. Plain UML links between FRAME elements are reported as warnings.
 
-Further fixes decided on 21.12.2026 (commit b257ac1, script `tools/fixes/2026-12-21_user_needs_once.py`):
+Further fixes decided on 21.12.2026 (script `tools/fixes/2026-12-21_user_needs_and_flows.py`):
 
-- **every user-need element only once in the model:** the NAP RA copies of topic 6.5.1 and User Needs 6.5.1.1–6.5.1.8, the C-ITS RA copies of group 11 and its services 1–3 and the second group “11 C-ITS” in the FRAME Repository were merged into the FRAME Repository elements – their links moved, the diagrams of the reference architectures now show the FRAME Repository elements; a new `check.py` rule (un-once) keeps it so;
-- “FRAME_User_Needs topic 6 Future Message” (C-ITS RA) gets the stereotype User Need Topic; the links between C-ITS topics, services and group are «belongs to» part → whole;
+- the second, unlinked group “11 C-ITS” in the FRAME Repository merged into the first one;
+- in the C-ITS RA, “FRAME_User_Needs topic 6 Future Message” gets the stereotype User Need Topic and the copies of group 11 and services 1–2 their stereotypes Group and Service (they had User Need); the links between C-ITS topics, services and group are «belongs to» part → whole;
 - ft-monitor_PT_Fleet_inputs «component of» ft-mpto_inputs and to-bridge_and_tunnel_outputs «component of» to-mt_outputs (checked in the diagrams).
+
+**Copies in the reference architectures are kept on purpose.** The NAP RA holds its own copy of 46 FRAME Repository elements (topic 6.5.1 and its User Needs, functions, data flows, data stores, terminators), so that local changes do not reach the FRAME Repository; the C-ITS RA copies group 11 and its services. The SSTP, eCall and C-ITS RAs also link directly to FRAME Repository elements. `check.py` therefore checks “only once” inside the FRAME Repository and inside each reference architecture separately. **Open point for after 5.3:** should a reference architecture be a self-contained copy (like the NAP RA) or link to the FRAME Repository (like SSTP and eCall), and should the C-ITS User Needs move into the FRAME Repository, where their group 11 already is?
 
 After these fixes `check.py` reports 0 errors and 12 warnings (11 high-level flows not shown in any diagram, F6.5.8 without data flows). FRAME Online still shows the model before these commits; the sample links point only to changes that they did not touch. The C-ITS user needs keep their names (“FRAME_User_Need_Topic1 C-ITS System”, “FRAME_User_Need Service 1 Road Safety”) – renaming them is left for later.
 
