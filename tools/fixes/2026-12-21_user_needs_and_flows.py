@@ -2,11 +2,11 @@
 
 usage: python tools/fixes/2026-12-21_user_needs_and_flows.py model.qea report.md [--apply]
 
-1. A user-need element that exists twice inside the same top package is merged (links moved, duplicates removed,
-   diagrams show the kept element): the second, unlinked group "11 C-ITS" in the FRAME Repository.
-   Copies in the reference architectures are kept on purpose: a reference architecture may hold its own copy of
-   FRAME Repository elements (the NAP RA copies topic 6.5.1, its User Needs, functions and flows), so that local
-   changes do not reach the FRAME Repository.
+1. Nothing is merged. Copies in the reference architectures are kept on purpose: a reference architecture may hold
+   its own copy of FRAME Repository elements (the NAP RA copies topic 6.5.1, its User Needs, functions and flows), so
+   that local changes do not reach the FRAME Repository. The two groups "11 C-ITS" in the FRAME Repository are not a
+   duplicate either: the first one is the container (in the Project Browser) of the C-ITS user-need diagram and of
+   the second one, which carries the links.
 2. "FRAME_User_Needs topic 6 Future Message" (C-ITS RA) is a topic: stereotype User Need -> User Need Topic.
 3. Links between user-need elements of different levels become «belongs to» part -> whole (User Need -> Topic ->
    Service -> Group); plain UML links are retyped, links drawn whole -> part are reversed, duplicates removed.
@@ -69,41 +69,8 @@ def retype(k, t):
     xref_set(k['ea_guid'], t['xd'])
 def where(i): return top(obj(i)['Package_ID'])
 
-def merge(keep, drop, why):
-    K, D = obj(keep), obj(drop)
-    for k in c.execute('select * from t_connector where ? in (Start_Object_ID, End_Object_ID)', (drop,)).fetchall():
-        s = keep if k['Start_Object_ID'] == drop else k['Start_Object_ID']; t = keep if k['End_Object_ID'] == drop else k['End_Object_ID']
-        if s == t or c.execute("select 1 from t_connector where Start_Object_ID=? and End_Object_ID=? and ifnull(Stereotype,'')=ifnull(?,'') and Connector_ID<>?",
-                               (s, t, k['Stereotype'], k['Connector_ID'])).fetchone():
-            delete(k)
-        else:
-            c.execute('update t_connector set Start_Object_ID=?, End_Object_ID=? where Connector_ID=?', (s, t, k['Connector_ID']))
-    # diagrams of the copy show the kept element
-    for d in c.execute('select Instance_ID, Diagram_ID from t_diagramobjects where Object_ID=?', (drop,)).fetchall():
-        if c.execute('select 1 from t_diagramobjects where Diagram_ID=? and Object_ID=?', (d['Diagram_ID'], keep)).fetchone():
-            c.execute('delete from t_diagramobjects where Instance_ID=?', (d['Instance_ID'],))
-        else:
-            c.execute('update t_diagramobjects set Object_ID=? where Instance_ID=?', (keep, d['Instance_ID']))
-    dn, kn = re.sub(r'<[^>]+>', ' ', D['Note'] or '').strip(), re.sub(r'<[^>]+>', ' ', K['Note'] or '').strip()
-    note = ''
-    if dn and dn[:60] not in kn:
-        c.execute('update t_object set Note=? where Object_ID=?', ((K['Note'] or '') + '\r\n\r\n' + D['Note'], keep)); note = ', note added'
-    for tb in ('t_objectproperties', 't_attribute', 't_operation', 't_objectrequires'):
-        c.execute(f'delete from {tb} where Object_ID=?', (drop,))
-    c.execute('delete from t_xref where Client=?', (D['ea_guid'],)); c.execute('delete from t_object where Object_ID=?', (drop,))
-    log[1].append(f'- “{D["Name"]}” ({(D["Stereotype"] or "")[6:]}, {why}) merged into the other one{note}')
-
-# 1. copies of FRAME Repository user-need elements
+# 1. nothing merged (see docstring)
 rows = c.execute("select Object_ID, trim(Name) n, Stereotype st, Package_ID from t_object where Stereotype in (%s)" % ','.join('?' * len(UN)), list(UN)).fetchall()
-same = {}
-for r in rows:
-    same.setdefault((top(r['Package_ID']), r['n'], r['st']), []).append(r)
-deg = lambda i: c.execute('select count(*) from t_connector where ? in (Start_Object_ID, End_Object_ID)', (i,)).fetchone()[0]
-for (tp, n, st), lst in same.items():
-    if len(lst) > 1:
-        lst.sort(key=lambda r: -deg(r['Object_ID']))
-        for r in lst[1:]:
-            merge(lst[0]['Object_ID'], r['Object_ID'], f'second copy in {tp}')
 # 2. stereotypes: topic 6 of the C-ITS RA; copies of the FRAME Repository group 11 and services 1-2 in the C-ITS RA
 def restereo(o, st):
     tx = c.execute("select x.Description from t_xref x join t_object o on o.ea_guid=x.Client where o.Stereotype=? and x.Name='Stereotypes' limit 1", (st,)).fetchone()[0]
@@ -148,7 +115,7 @@ for whole, part, typ in (('ft-mpto_inputs', 'ft-monitor_PT_Fleet_inputs', 'Assem
     retype(k, T_COMP)
     log[4].append(f'- {part} «component of» {whole} (was plain {typ} {whole} → {part})' if rev else f'- {part} «component of» {whole} (was plain {typ})')
 
-title = {1: 'Duplicate user-need elements merged', 2: 'Stereotypes corrected', 3: 'Links between user-need elements', 4: 'Data flows (decided 2026-12-21)'}
+title = {1: 'Merged (none)', 2: 'Stereotypes corrected', 3: 'Links between user-need elements', 4: 'Data flows (decided 2026-12-21)'}
 out = ['# User-need structure and last data-flow links (2026-12-21)', '',
        'Script: `tools/fixes/2026-12-21_user_needs_and_flows.py`. Copies of FRAME Repository elements in the reference architectures are kept on purpose.', '']
 for i in log:

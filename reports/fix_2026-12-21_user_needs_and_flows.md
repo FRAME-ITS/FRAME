@@ -2,9 +2,8 @@
 
 Script: `tools/fixes/2026-12-21_user_needs_and_flows.py`. Copies of FRAME Repository elements in the reference architectures are kept on purpose.
 
-## 1. Duplicate user-need elements merged (1)
+## 1. Merged (none) (0)
 
-- “11 C-ITS” (User_Need_Group, second copy in Frame Repository) merged into the other one
 
 ## 2. Stereotypes corrected (4)
 

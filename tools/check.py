@@ -148,7 +148,15 @@ def main(argv):
     for o in obj.values():
         if o['st'] in UN and o['name'] and not o['pkg'].startswith(META):
             unf[(where(o), o['name'], o['st'])].append(o)
+    parent = dict(c.execute('select Object_ID, ParentID from t_object'))
+    def nested(a, b):   # b lies inside a in the Project Browser (EA element nesting)
+        p = parent.get(b['id'])
+        while p:
+            if p == a['id']: return True
+            p = parent.get(p)
+        return False
     for (w, n, s_), lst in unf.items():
+        lst = [o for o in lst if not any(nested(o, x) for x in lst if x is not o)]   # a container of its namesake does not count
         if len(lst) > 1:
             E('un-once', f'{len(lst)}× {s_.replace("FRAME_", "")} **{n}** in {w}: a user-need element exists only once in a package tree')
 

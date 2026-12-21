@@ -10935,6 +10935,15 @@ elements:
     version: "1.0"
     order: 11
     note: ""
+  - name: "11 C-ITS"
+    guid: "{E3FE0C2F-C5AD-44fd-AE3B-6C941A43DA9B}"
+    type: "Requirement"
+    stereotype: "FRAME_User_Need_Group"
+    status: "Proposed"
+    version: "1.0"
+    order: 11
+    note: |
+      This group contains C-ITS relevant activities based on the different message types.
   - name: "9.10.1.7"
     guid: "{39D83744-354C-4ff0-8DBF-5515D100C2FE}"
     type: "Requirement"
