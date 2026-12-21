@@ -79,7 +79,11 @@ Workshops, tutorials, and historical materials are available at:
 
 ## Licence
 
-FRAME NAP Reference Architecture toolbox are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+FRAME content – the FRAME model and its exports, reference architectures, the MDG technology (toolbox), guides and documentation – is licensed under the Creative Commons Attribution 4.0 International licence ([CC BY 4.0](LICENSE)). Scripts in `tools/` and GitHub workflows are licensed under the [MIT licence](LICENSE-CODE). © AustriaTech on behalf of the FRAME Forum and contributors.
+
+This applies to releases 5.0 and later; earlier versions (FRAME Architecture v4 and older) remain available under the terms under which they were published (decision FRAME-D3 of the FRAME Maintainers, December 2026).
+
+How to credit FRAME when you reuse it: <https://frame-its.github.io/FRAME-online/credit/>.
 
 
 ## 🔗 External Resources (Legacy Hosting)
