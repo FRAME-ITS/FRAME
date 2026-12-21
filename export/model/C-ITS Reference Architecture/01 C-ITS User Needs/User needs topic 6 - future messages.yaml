@@ -25,7 +25,7 @@ elements:
   - name: "FRAME_User_Needs topic 6 Future Message"
     guid: "{F581827D-6BA9-49fd-AE76-72404E2157D4}"
     type: "Requirement"
-    stereotype: "FRAME_User_Need"
+    stereotype: "FRAME_User_Need_Topic"
     status: "Proposed"
     version: "1.0"
     order: 0
@@ -38,4 +38,6 @@ elements:
       5 - SPAT/MAP related
       6 -for future messages to be defined
     links:
-      - "Abstraction → 11.1.6.1"  # {03E86837-25C7-43f1-8FA1-B98E86BDD048} → {A268BBBA-79CC-4032-9688-CF6E1E8D1590}
+      - "Association «belongs to» → FRAME_User_Need Service 1 Road Safety"  # {9EDFF898-D537-4256-B381-B0E2BEBDF48A} → {D44DDEAE-8062-4c82-939B-EEACD3D717FE}
+      - "Association «belongs to» → FRAME_User_Need_Service 2 Traffic Efficiency"  # {7F1DC78A-8F9A-4717-89C6-816C7F39F6CA} → {75EC0471-4697-4eac-8A54-CC9FEEE18D3F}
+      - "Association «belongs to» → FRAME_User_Need_Service 3 Driving Comfort"  # {53F590D7-F624-466e-9F97-A5810CC25CC2} → {7FD200B0-71F3-4793-97F7-1CE6840ABF5F}

@@ -9,14 +9,6 @@ elements:
     note: |
       National Body Reference Architecture by NAPCORE
   - name: ""
-    guid: "{3B17732D-2526-4b0e-9C21-59432C32DEFF}"
-    type: "Text"
-    status: "Proposed"
-    version: "1.0"
-    order: 0
-    note: |
-      Comming Soon 2023-2024
-  - name: ""
     guid: "{55B49DD1-87EF-41e4-8AFE-5BC32A9FF1F6}"
     type: "Text"
     status: "Proposed"
