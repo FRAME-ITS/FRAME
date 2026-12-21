@@ -142,14 +142,15 @@ def main(argv):
         if len(lst) > 1:
             W('duplicate', f'{len(lst)}× {st.replace("FRAME_", "")} **{n}** in the FRAME Repository')
 
-    # every User Need, topic, service and group only once in the whole model (2026-12-21)
+    # every User Need, topic, service and group only once in the FRAME Repository and once in each reference
+    # architecture (a reference architecture may hold its own copy of FRAME Repository elements) (2026-12-21)
     unf = defaultdict(list)
     for o in obj.values():
         if o['st'] in UN and o['name'] and not o['pkg'].startswith(META):
-            unf[o['name']].append(o)
-    for n, lst in unf.items():
+            unf[(where(o), o['name'], o['st'])].append(o)
+    for (w, n, s_), lst in unf.items():
         if len(lst) > 1:
-            E('un-once', f'{len(lst)}× **{n}** ({", ".join(sorted(where(o) + " " + o["st"].replace("FRAME_", "") for o in lst))}): a user-need element exists only once – reference architectures link to the FRAME Repository element')
+            E('un-once', f'{len(lst)}× {s_.replace("FRAME_", "")} **{n}** in {w}: a user-need element exists only once in a package tree')
 
     # --- release hygiene
     for pid, (name, parent) in pk.items():

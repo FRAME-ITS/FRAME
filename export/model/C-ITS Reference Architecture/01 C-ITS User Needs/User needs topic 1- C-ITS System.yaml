@@ -43,9 +43,12 @@ elements:
       5 - SPAT/MAP related
       6 -for future messages to be defined
     links:
-      - "Association «belongs to» → FRAME_User_Need Service 1 Road Safety"  # {6B47F471-5BB5-4da5-B5BB-D74E95D63DE9} → {D44DDEAE-8062-4c82-939B-EEACD3D717FE}
-      - "Association «belongs to» → FRAME_User_Need_Service 2 Traffic Efficiency"  # {AA08E472-F2E7-4fc3-8A38-4E91CC1B1813} → {75EC0471-4697-4eac-8A54-CC9FEEE18D3F}
-      - "Association «belongs to» → FRAME_User_Need_Service 3 Driving Comfort"  # {1ECC10B7-2337-4d97-925D-781BE929CC27} → {7FD200B0-71F3-4793-97F7-1CE6840ABF5F}
+      - "Association «belongs to» → FRAME_User_Need Service 1 Road Safety"  # {6B47F471-5BB5-4da5-B5BB-D74E95D63DE9} → {69944F3C-73E2-45d1-981D-B164A2E0D7BA}
+      - "Association «belongs to» → FRAME_User_Need Service 1 Road Safety"  # {8EB0C644-2046-49d1-B8A5-2991C075A6DD} → {D44DDEAE-8062-4c82-939B-EEACD3D717FE}
+      - "Association «belongs to» → FRAME_User_Need_Service 2 Traffic Efficiency"  # {3D249702-85A7-4441-A87A-76D9C9131CA5} → {75EC0471-4697-4eac-8A54-CC9FEEE18D3F}
+      - "Association «belongs to» → FRAME_User_Need_Service 2 Traffic Efficiency"  # {AA08E472-F2E7-4fc3-8A38-4E91CC1B1813} → {480CC652-2B60-4e73-A110-454CC58841CD}
+      - "Association «belongs to» → FRAME_User_Need_Service 3 Driving Comfort"  # {065A1478-08C5-4e0a-A4B8-DDABEE88DEB8} → {7FD200B0-71F3-4793-97F7-1CE6840ABF5F}
+      - "Association «belongs to» → FRAME_User_Need_Service 3 Driving Comfort"  # {1ECC10B7-2337-4d97-925D-781BE929CC27} → {10E16CB6-028A-4e5c-9528-B7DFC84CB6BE}
   - name: "11.1.1.1"
     guid: "{F478FAD8-3D5F-4ba4-B59B-E2A27C5707AF}"
     type: "Requirement"

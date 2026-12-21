@@ -3,4 +3,32 @@ guid: "{5A7A2717-1C03-4b2f-9B05-1E9A56422C59}"
 alias: ""
 version: "1.0"
 note: ""
-elements: []
+elements:
+  - name: "FRAME_User_Need Service 1 Road Safety"
+    guid: "{69944F3C-73E2-45d1-981D-B164A2E0D7BA}"
+    type: "Requirement"
+    stereotype: "FRAME_User_Need_Service"
+    status: "Proposed"
+    version: "1.0"
+    order: 0
+    note: |
+      Road Safety related services are in user need service 1
+  - name: "FRAME_User_Need_Service 2 Traffic Efficiency"
+    guid: "{480CC652-2B60-4e73-A110-454CC58841CD}"
+    type: "Requirement"
+    stereotype: "FRAME_User_Need_Service"
+    status: "Proposed"
+    version: "1.0"
+    order: 0
+    note: |
+      Traffic Efficiency related services are in User need service 2
+  - name: "FRAME_User_Need_Service 3 Driving Comfort"
+    guid: "{10E16CB6-028A-4e5c-9528-B7DFC84CB6BE}"
+    type: "Requirement"
+    stereotype: "FRAME_User_Need_Service"
+    keywords: "Driving Comfort"
+    status: "Proposed"
+    version: "1.0"
+    order: 32
+    note: |
+      Driving Comfort related services are in User need service 3

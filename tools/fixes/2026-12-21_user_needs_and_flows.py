@@ -1,13 +1,12 @@
-"""Every User Need, topic, service and group only once in the model; last two data-flow links (decided 2026-12-21).
+"""User-need structure and last two data-flow links (decided by the git maintainer 2026-12-21).
 
-usage: python tools/fixes/2026-12-21_user_needs_once.py model.qea report.md [--apply]
+usage: python tools/fixes/2026-12-21_user_needs_and_flows.py model.qea report.md [--apply]
 
-1. Copies of FRAME Repository user-need elements in the reference architectures are merged into the FRAME Repository
-   element (same name and level): its links move to the FRAME Repository element, a link that would then exist twice
-   is removed, the diagrams of the reference architecture show the FRAME Repository element instead of the copy.
-   This covers the NAP RA copy of topic 6.5.1 and User Needs 6.5.1.1-8, and the C-ITS group 11 and its services
-   1-3, which the C-ITS RA held as copies (group and services 1-2 with the stereotype User Need).
-   Of the two groups "11 C-ITS" in the FRAME Repository the one without links is merged into the other.
+1. A user-need element that exists twice inside the same top package is merged (links moved, duplicates removed,
+   diagrams show the kept element): the second, unlinked group "11 C-ITS" in the FRAME Repository.
+   Copies in the reference architectures are kept on purpose: a reference architecture may hold its own copy of
+   FRAME Repository elements (the NAP RA copies topic 6.5.1, its User Needs, functions and flows), so that local
+   changes do not reach the FRAME Repository.
 2. "FRAME_User_Needs topic 6 Future Message" (C-ITS RA) is a topic: stereotype User Need -> User Need Topic.
 3. Links between user-need elements of different levels become «belongs to» part -> whole (User Need -> Topic ->
    Service -> Group); plain UML links are retyped, links drawn whole -> part are reversed, duplicates removed.
@@ -92,31 +91,34 @@ def merge(keep, drop, why):
     for tb in ('t_objectproperties', 't_attribute', 't_operation', 't_objectrequires'):
         c.execute(f'delete from {tb} where Object_ID=?', (drop,))
     c.execute('delete from t_xref where Client=?', (D['ea_guid'],)); c.execute('delete from t_object where Object_ID=?', (drop,))
-    log[1].append(f'- {where(keep) if False else ""}“{D["Name"]}” ({(D["Stereotype"] or "")[6:]}, {why}) merged into the FRAME Repository {(K["Stereotype"] or "")[6:]}{note}')
+    log[1].append(f'- “{D["Name"]}” ({(D["Stereotype"] or "")[6:]}, {why}) merged into the other one{note}')
 
 # 1. copies of FRAME Repository user-need elements
 rows = c.execute("select Object_ID, trim(Name) n, Stereotype st, Package_ID from t_object where Stereotype in (%s)" % ','.join('?' * len(UN)), list(UN)).fetchall()
-repo = {}
+same = {}
 for r in rows:
-    if top(r['Package_ID']) == REPO: repo.setdefault(r['n'], []).append(r)
-# the two FRAME Repository groups "11 C-ITS": keep the one with links
+    same.setdefault((top(r['Package_ID']), r['n'], r['st']), []).append(r)
 deg = lambda i: c.execute('select count(*) from t_connector where ? in (Start_Object_ID, End_Object_ID)', (i,)).fetchone()[0]
-for n, lst in repo.items():
+for (tp, n, st), lst in same.items():
     if len(lst) > 1:
         lst.sort(key=lambda r: -deg(r['Object_ID']))
         for r in lst[1:]:
-            merge(lst[0]['Object_ID'], r['Object_ID'], 'second copy in the FRAME Repository')
-        repo[n] = lst[:1]
-for r in rows:
-    if top(r['Package_ID']) != REPO and r['n'] in repo and obj(r['Object_ID']):
-        merge(repo[r['n']][0]['Object_ID'], r['Object_ID'], top(r['Package_ID']))
-# 2. topic 6 of the C-ITS RA
+            merge(lst[0]['Object_ID'], r['Object_ID'], f'second copy in {tp}')
+# 2. stereotypes: topic 6 of the C-ITS RA; copies of the FRAME Repository group 11 and services 1-2 in the C-ITS RA
+def restereo(o, st):
+    tx = c.execute("select x.Description from t_xref x join t_object o on o.ea_guid=x.Client where o.Stereotype=? and x.Name='Stereotypes' limit 1", (st,)).fetchone()[0]
+    c.execute("update t_object set Stereotype=? where Object_ID=?", (st, o['Object_ID']))
+    c.execute("update t_xref set Description=? where Client=? and Name='Stereotypes'", (tx, o['ea_guid']))
+    log[2].append(f'- “{o["Name"].strip()}” ({top(o["Package_ID"])}): stereotype {o["Stereotype"][6:]} → {st[6:]}')
 t6 = c.execute("select * from t_object where trim(Name)='FRAME_User_Needs topic 6 Future Message' and Stereotype='FRAME_User_Need'").fetchone()
-if t6:
-    tx = c.execute("select x.Description from t_xref x join t_object o on o.ea_guid=x.Client where o.Stereotype='FRAME_User_Need_Topic' and x.Name='Stereotypes' limit 1").fetchone()[0]
-    c.execute("update t_object set Stereotype='FRAME_User_Need_Topic' where Object_ID=?", (t6['Object_ID'],))
-    c.execute("update t_xref set Description=? where Client=? and Name='Stereotypes'", (tx, t6['ea_guid']))
-    log[2].append(f'- “{t6["Name"]}”: stereotype User Need → User Need Topic')
+if t6: restereo(t6, 'FRAME_User_Need_Topic')
+repo_st = {}
+for r in c.execute("select trim(Name) n, Stereotype st, Package_ID from t_object where Stereotype in (%s)" % ','.join('?' * len(UN)), list(UN)).fetchall():
+    if top(r['Package_ID']) == REPO: repo_st.setdefault(r['n'], set()).add(r['st'])
+for o in c.execute("select * from t_object where Stereotype='FRAME_User_Need'").fetchall():
+    sts = repo_st.get((o['Name'] or '').strip(), set())
+    if top(o['Package_ID']) != REPO and len(sts) == 1 and 'FRAME_User_Need' not in sts:
+        restereo(o, sts.pop())
 # 3. links between user-need elements
 O = {r['Object_ID']: r for r in c.execute("select Object_ID, trim(Name) n, Stereotype st, Package_ID from t_object")}
 for k in c.execute('select * from t_connector').fetchall():
@@ -146,9 +148,9 @@ for whole, part, typ in (('ft-mpto_inputs', 'ft-monitor_PT_Fleet_inputs', 'Assem
     retype(k, T_COMP)
     log[4].append(f'- {part} «component of» {whole} (was plain {typ} {whole} → {part})' if rev else f'- {part} «component of» {whole} (was plain {typ})')
 
-title = {1: 'User-need elements merged', 2: 'Stereotype corrected', 3: 'Links between user-need elements', 4: 'Data flows (decided 2026-12-21)'}
-out = ['# User needs only once in the model; last data-flow links (2026-12-21)', '',
-       'Script: `tools/fixes/2026-12-21_user_needs_once.py`.', '']
+title = {1: 'Duplicate user-need elements merged', 2: 'Stereotypes corrected', 3: 'Links between user-need elements', 4: 'Data flows (decided 2026-12-21)'}
+out = ['# User-need structure and last data-flow links (2026-12-21)', '',
+       'Script: `tools/fixes/2026-12-21_user_needs_and_flows.py`. Copies of FRAME Repository elements in the reference architectures are kept on purpose.', '']
 for i in log:
     out += [f'## {i}. {title[i]} ({len(log[i])})', ''] + log[i] + ['']
 open(rep, 'w', encoding='utf-8').write('\n'.join(out))
