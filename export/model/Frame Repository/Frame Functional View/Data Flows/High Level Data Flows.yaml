@@ -1817,6 +1817,7 @@ elements:
       It consists of input from the Traveller from which data objects are created that provide requests and emergency notifications provided by a Traveller at a PT stop that are for use by functionality in the Manage Traffic Functional Area.
     links:
       - "Aggregation «component of» → From Traveller"  # {25DF185F-6A7D-4f3e-BFAF-B1F72E114A13} → {61624BC0-2356-4bdc-985A-0CEC01D88531}
+      - "Aggregation «component of» → ft-mpto_inputs"  # {C01439F1-B57B-459c-8CE0-3FD914B9A9E8} → {E85DB2B5-BF02-47dc-99C7-E4B0E4C73BB9}
       - "Association «OUT» → F4.1 Monitor PT fleet"  # {AE6D4E1F-7C87-406e-BFCD-3B66F4156D81} → {6371794D-1857-4152-B781-18AE7C5B8FC3}
   - name: "ft-mpto_inputs"
     guid: "{E85DB2B5-BF02-47dc-99C7-E4B0E4C73BB9}"
@@ -1829,7 +1830,6 @@ elements:
       It consists of input from the Traveller from which data objects are created that provide requests and emergency notifications provided by a Traveller who wishes to use or is already using PT Services and are for use by functionality in the Manage Public Transport Operations Functional Area.  In this instance the Traveller may also be a Pre-Trip Traveller (waiting at a PT stop), or a Vehicle Sharer.
     links:
       - "Aggregation «component of» → From Traveller"  # {32A7729E-9043-464f-8712-9FA22A37E85C} → {61624BC0-2356-4bdc-985A-0CEC01D88531}
-      - "Assembly → ft-monitor_PT_Fleet_inputs"  # {C01439F1-B57B-459c-8CE0-3FD914B9A9E8} → {EE713F39-DFA8-4eb7-8030-84AADEBE5E8B}
       - "Association «OUT» → F4. Manage Public Transport Operations"  # {17A0F838-D842-4b4d-AABA-2BBBBFAA6160} → {132D4B60-A4E2-4229-9661-F6171B8DE3C2}
   - name: "ft-mt_inputs"
     guid: "{BE2B7542-BDB6-4567-912C-756B347AB24A}"
@@ -4969,8 +4969,8 @@ elements:
     note: |
       It contains outputs to the Bridge and Tunnel Operators that have been created from data objects provided by functionality in the Manage Traffic Functional Area and includes outputs that are concerned with the management of traffic using bridges and tunnels that are part of the road network.
     links:
-      - "Aggregation → to-mt_outputs"  # {475B2B9A-B890-4b08-9247-3314FFCA8BC3} → {C1A7ED89-E67F-4162-9679-4BBFECBAEF75}
       - "Aggregation «component of» → To Operator"  # {56396A40-8D7B-4dd9-9BE4-DFBE182E8516} → {BED224D6-0F6C-4a10-9057-54D9140F33F4}
+      - "Aggregation «component of» → to-mt_outputs"  # {475B2B9A-B890-4b08-9247-3314FFCA8BC3} → {C1A7ED89-E67F-4162-9679-4BBFECBAEF75}
       - "Association «OUT» → Operator"  # {E64623B1-7D7F-4769-A896-E961ADC043DB} → {102BBDF5-FF2D-4077-AD52-BEE0EA237E1C}
   - name: "to-mpto_outputs"
     guid: "{B9682BF0-890D-465b-9803-4D5F6AA2A287}"

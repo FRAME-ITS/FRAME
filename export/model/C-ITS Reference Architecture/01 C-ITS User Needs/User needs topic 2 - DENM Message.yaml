@@ -47,6 +47,9 @@ elements:
       4 - IVIM related
       5 - SPAT/MAP related
       6 -for future messages to be defined
+    links:
+      - "Association «belongs to» → FRAME_User_Need Service 1 Road Safety"  # {93677914-8E50-4cb3-8D3F-0264385B4B9B} → {D44DDEAE-8062-4c82-939B-EEACD3D717FE}
+      - "Association «belongs to» → FRAME_User_Need_Service 2 Traffic Efficiency"  # {44F6E389-1B58-4464-BA72-A6A5E2FFE1F9} → {75EC0471-4697-4eac-8A54-CC9FEEE18D3F}
   - name: "11.1.2.1"
     guid: "{E7DEED82-A5C1-4893-9C19-57850FD37F02}"
     type: "Requirement"

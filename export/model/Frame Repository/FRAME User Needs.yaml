@@ -1805,10 +1805,6 @@ elements:
     order: 0
     note: |
       This group contains C-ITS relevant activities based on the different message types.
-    links:
-      - "Abstraction → FRAME_User_Need Service 1 Road Safety"  # {D03932A5-5EF3-4a7f-B4FD-A636E3981E41} → {D44DDEAE-8062-4c82-939B-EEACD3D717FE}
-      - "Abstraction → FRAME_User_Need_Service 2 Traffic Efficiency"  # {A0F32738-E980-449f-B6F9-8BC8208C882E} → {75EC0471-4697-4eac-8A54-CC9FEEE18D3F}
-      - "Abstraction → FRAME_User_Need_Service 3 Driving Comfort"  # {C4DB9AF8-A9DE-43e8-B4B0-4FA98EA8DC71} → {7FD200B0-71F3-4793-97F7-1CE6840ABF5F}
   - name: "2.1 Transportation Planning Support"
     guid: "{1CFD2445-BCA9-4c92-98A9-AB8ED1835933}"
     type: "Requirement"
@@ -4481,7 +4477,9 @@ elements:
       The system shall make sources of static and dynamic urban and inter-urban road and traffic information accessible to all users, e.g. Information Service Providers (ISPs) and Broadcasters, who can then distribute it to their end-users.
     links:
       - "Association «belongs to» → 6.5.1 National Access Point"  # {C39DF0C5-140D-4d4c-830D-74A7FF6F2057} → {3C63081F-29BC-4386-B0F2-DD35776CBD43}
+      - "Association «served by» → F3.6.3 Manage Content Providers Metadata"  # {6BE341D5-E205-4d30-9996-3B5AF545820F} → {E8D1212C-A787-4da1-A4EB-B4E1896ABD19}
       - "Association «served by» → F3.6.3 Manage Content Providers Metadata"  # {DE2DC5E8-DEF8-4b3c-AFA2-08D62CA63B4A} → {B623B347-AA95-44be-9043-55050E3CFC41}
+      - "Association «served by» → F3.6.4 Manage Metadata Retrieval"  # {041C23D4-B60A-4974-BAD1-F8A38AD1FACD} → {2F2393E9-9A59-4344-A2C0-207945E7F438}
       - "Association «served by» → F3.6.4 Manage Metadata Retrieval"  # {8FEF9764-0DF1-4f57-94AA-61B847842680} → {D9EFBB62-DD12-4dd1-A835-DF560A82A1AD}
   - name: "6.5.1.2"
     guid: "{8B53ED2F-43EB-46a0-A402-06839400D42C}"
@@ -4493,8 +4491,11 @@ elements:
       The system shall provide a discovery service of static and dynamic urban and inter-urban road and traffic information for all users, e.g. Information Service Providers (ISPs) and Broadcasters.
     links:
       - "Association «belongs to» → 6.5.1 National Access Point"  # {94925D90-03D5-4230-9755-D313A46DE01F} → {3C63081F-29BC-4386-B0F2-DD35776CBD43}
+      - "Association «served by» → F3.6.1 Manage NAP Metadata Repository"  # {8C117543-4FC9-46a1-A71F-357636D3409E} → {28A2C553-2939-4542-B14B-8A13B25BC494}
       - "Association «served by» → F3.6.1 Manage NAP Metadata Repository"  # {AED7E0D2-FD83-4334-92DD-C189AC91C525} → {FC985F0E-26B3-41e8-847E-A71AA3290132}
+      - "Association «served by» → F3.6.3 Manage Content Providers Metadata"  # {CC21ED27-CAA7-4256-BB2A-F179DA9694B2} → {E8D1212C-A787-4da1-A4EB-B4E1896ABD19}
       - "Association «served by» → F3.6.3 Manage Content Providers Metadata"  # {DB43B678-BE5C-4746-B6D1-761125DC2021} → {B623B347-AA95-44be-9043-55050E3CFC41}
+      - "Association «served by» → F3.6.4 Manage Metadata Retrieval"  # {05EE5B4A-15C9-4b6d-90F0-031E2BFC083A} → {2F2393E9-9A59-4344-A2C0-207945E7F438}
       - "Association «served by» → F3.6.4 Manage Metadata Retrieval"  # {6249600E-70D4-436c-9CC0-834D3E519F14} → {D9EFBB62-DD12-4dd1-A835-DF560A82A1AD}
   - name: "6.5.1.3"
     guid: "{C4563722-720F-4328-A4FD-EDB31E047B0D}"
@@ -4507,7 +4508,9 @@ elements:
     links:
       - "Association «belongs to» → 6.5.1 National Access Point"  # {37A363AA-E601-48f3-AA09-DF928D9B9B33} → {3C63081F-29BC-4386-B0F2-DD35776CBD43}
       - "Association «served by» → F3.6.3 Manage Content Providers Metadata"  # {42EC3BB9-5B90-4ffb-B932-6BAD5DAEDD77} → {B623B347-AA95-44be-9043-55050E3CFC41}
+      - "Association «served by» → F3.6.3 Manage Content Providers Metadata"  # {B857F80D-B7A1-466a-BF48-B1366AE3C5BF} → {E8D1212C-A787-4da1-A4EB-B4E1896ABD19}
       - "Association «served by» → F3.6.4 Manage Metadata Retrieval"  # {2EB7DF9E-F91C-4a27-BD8A-9C64251992AE} → {D9EFBB62-DD12-4dd1-A835-DF560A82A1AD}
+      - "Association «served by» → F3.6.4 Manage Metadata Retrieval"  # {C696E8A9-1323-4c64-B85A-1942193B6E7B} → {2F2393E9-9A59-4344-A2C0-207945E7F438}
   - name: "6.5.1.4"
     guid: "{DEE5E27A-A115-404a-8B18-73C5EE884519}"
     type: "Requirement"
@@ -4519,6 +4522,7 @@ elements:
     links:
       - "Association «belongs to» → 6.5.1 National Access Point"  # {294507ED-35EF-46de-93DB-5070C76EA0C3} → {3C63081F-29BC-4386-B0F2-DD35776CBD43}
       - "Association «served by» → F3.6.2 Manage Registrations and Provide Authorisation Service"  # {5F6D75AA-4F63-4c7d-8DAD-AAA50B020637} → {B032435E-6A52-4920-97B0-C13BB3E8BFC7}
+      - "Association «served by» → F3.6.2 Manage Registrations and Provide Authorisation Service"  # {6DECDE96-1487-4212-9AF3-B528C38F4E4D} → {15D991EA-63BC-40ac-936A-A0B8D3CBC28A}
   - name: "6.5.1.5"
     guid: "{0ADBF022-77B3-4647-AA71-57A0FA26BA7B}"
     type: "Requirement"
@@ -4528,7 +4532,6 @@ elements:
     note: |
       The system shall be able to permit a validated Data Provider to update its meta-data links directly.
     links:
-      - "Association «belongs to» → 6.5.1 National Access Point"  # {7345AF85-1079-4304-889E-2C0FA5B26F5A} → {651C1658-2A42-4bc4-BAD0-2683E2EDC5D7}
       - "Association «belongs to» → 6.5.1 National Access Point"  # {9B0CF3CE-45DA-4216-9824-A15EF266BF75} → {3C63081F-29BC-4386-B0F2-DD35776CBD43}
   - name: "6.5.1.6"
     guid: "{2D1E4A23-7C17-4db8-A667-0F13BAD06E76}"
@@ -4540,8 +4543,10 @@ elements:
       The system shall provide a search interface in the native language of the area covered and, at least, English.
     links:
       - "Association «belongs to» → 6.5.1 National Access Point"  # {05B09814-9FAF-4f15-8E2D-6F081C485A2E} → {3C63081F-29BC-4386-B0F2-DD35776CBD43}
+      - "Association «served by» → F3.6.3 Manage Content Providers Metadata"  # {046ABBAE-7B13-4e95-8AE5-3C6282973139} → {E8D1212C-A787-4da1-A4EB-B4E1896ABD19}
       - "Association «served by» → F3.6.3 Manage Content Providers Metadata"  # {0AF1C125-BB94-4ce1-A785-716C4DA0D164} → {B623B347-AA95-44be-9043-55050E3CFC41}
       - "Association «served by» → F3.6.4 Manage Metadata Retrieval"  # {5103B6A9-36C4-4994-AA01-B9C688B51C89} → {D9EFBB62-DD12-4dd1-A835-DF560A82A1AD}
+      - "Association «served by» → F3.6.4 Manage Metadata Retrieval"  # {CBFAFF3B-A11B-437a-814F-83E2499C361A} → {2F2393E9-9A59-4344-A2C0-207945E7F438}
   - name: "6.5.1.7"
     guid: "{4CC0040B-2B06-4e62-9B67-D95A88133266}"
     type: "Requirement"
@@ -4552,6 +4557,7 @@ elements:
       The system shall provide Information Management tools for the operator.
     links:
       - "Association «belongs to» → 6.5.1 National Access Point"  # {561FF77C-26A9-46a4-B4D0-45F0F4D12528} → {3C63081F-29BC-4386-B0F2-DD35776CBD43}
+      - "Association «served by» → F3.6.2 Manage Registrations and Provide Authorisation Service"  # {482867B5-E58A-4a20-8728-4AFF4B20F900} → {15D991EA-63BC-40ac-936A-A0B8D3CBC28A}
       - "Association «served by» → F3.6.2 Manage Registrations and Provide Authorisation Service"  # {BCB020E7-95A1-46ee-951F-45A22FBADC4C} → {B032435E-6A52-4920-97B0-C13BB3E8BFC7}
   - name: "6.5.1.8"
     guid: "{1D438DE3-5D40-481a-8B11-8FF90F10C421}"
@@ -4563,7 +4569,9 @@ elements:
       The system shall provide information using "open" standard communication protocols.
     links:
       - "Association «belongs to» → 6.5.1 National Access Point"  # {9133C18E-73A2-446a-BA51-7C398A96296B} → {3C63081F-29BC-4386-B0F2-DD35776CBD43}
+      - "Association «served by» → F3.6.3 Manage Content Providers Metadata"  # {5A0BB86A-2257-4e09-BC35-9FAA2A14283B} → {E8D1212C-A787-4da1-A4EB-B4E1896ABD19}
       - "Association «served by» → F3.6.3 Manage Content Providers Metadata"  # {C5C45F05-91DE-4b0c-A1C0-1EE3C8E52135} → {B623B347-AA95-44be-9043-55050E3CFC41}
+      - "Association «served by» → F3.6.4 Manage Metadata Retrieval"  # {3ADDD8AD-1398-46f7-B3A1-8B21B194C7AB} → {2F2393E9-9A59-4344-A2C0-207945E7F438}
       - "Association «served by» → F3.6.4 Manage Metadata Retrieval"  # {7F4EEC44-65EA-4b31-886B-33759C226FAC} → {D9EFBB62-DD12-4dd1-A835-DF560A82A1AD}
   - name: "7.1 Traffic Control"
     guid: "{4AEDBFDB-F216-4949-9582-9C2D87885236}"
@@ -10567,12 +10575,7 @@ elements:
     note: |
       Road Safety related services are in user need service 1
     links:
-      - "Abstraction → FRAME_User_Need_Topic1 C-ITS System"  # {8EB0C644-2046-49d1-B8A5-2991C075A6DD} → {D06129C3-AA43-483b-85AF-87DB2C48E04C}
-      - "Abstraction → FRAME_User_Need_Topic2 DENM Messages"  # {6C086418-5D7D-4c39-B414-19654ED9598B} → {1587EDF5-B476-4260-9601-37050417B274}
-      - "Abstraction → FRAME_User_Need_Topic3 CAM Messages"  # {B78B3FA6-55E3-4660-8260-7BA200E2F0DC} → {C56A9710-EDCF-4768-8784-867E07406042}
-      - "Abstraction → FRAME_User_Need_Topic4 IVIM Messages"  # {BFAC6583-F36F-4919-AFE3-4DE054D4FFE8} → {857CA053-1A9D-4a23-9E1B-0AFA0A439BC4}
-      - "Abstraction → FRAME_User_Need_Topic5 SPAT/MAP Messages"  # {B8B2B60C-15EB-4165-86D5-AFF9548CDC69} → {E1094F3C-7DD4-43f9-AFC2-3010DD9A5DF0}
-      - "Abstraction → FRAME_User_Needs topic 6 Future Message"  # {9EDFF898-D537-4256-B381-B0E2BEBDF48A} → {F581827D-6BA9-49fd-AE76-72404E2157D4}
+      - "Association «belongs to» → 11 C-ITS"  # {D03932A5-5EF3-4a7f-B4FD-A636E3981E41} → {2A0EFE34-6AB2-4e95-8769-B45BCF8C639D}
   - name: "FRAME_User_Need_Group1"
     guid: "{08BD3530-D5C1-4943-BB4D-28A5111716F7}"
     type: "Requirement"
@@ -10591,12 +10594,7 @@ elements:
     note: |
       Traffic Efficiency related services are in User need service 2
     links:
-      - "Abstraction → FRAME_User_Need_Topic1 C-ITS System"  # {3D249702-85A7-4441-A87A-76D9C9131CA5} → {D06129C3-AA43-483b-85AF-87DB2C48E04C}
-      - "Abstraction → FRAME_User_Need_Topic2 DENM Messages"  # {123614BA-F419-42d2-8961-450CC663EEEF} → {1587EDF5-B476-4260-9601-37050417B274}
-      - "Abstraction → FRAME_User_Need_Topic3 CAM Messages"  # {BE11516E-7EBE-4d04-834E-CA31DE542548} → {C56A9710-EDCF-4768-8784-867E07406042}
-      - "Abstraction → FRAME_User_Need_Topic4 IVIM Messages"  # {99194940-9D6D-40f3-8D7D-AAF8149D9033} → {857CA053-1A9D-4a23-9E1B-0AFA0A439BC4}
-      - "Abstraction → FRAME_User_Need_Topic5 SPAT/MAP Messages"  # {12CFB433-F52B-46fa-91DB-4BAB878CBB87} → {E1094F3C-7DD4-43f9-AFC2-3010DD9A5DF0}
-      - "Abstraction → FRAME_User_Needs topic 6 Future Message"  # {7F1DC78A-8F9A-4717-89C6-816C7F39F6CA} → {F581827D-6BA9-49fd-AE76-72404E2157D4}
+      - "Association «belongs to» → 11 C-ITS"  # {A0F32738-E980-449f-B6F9-8BC8208C882E} → {2A0EFE34-6AB2-4e95-8769-B45BCF8C639D}
   - name: "FRAME_User_Need_Service2"
     guid: "{25E15FE0-D6F7-40ab-8D54-73979109CC8D}"
     type: "Requirement"
@@ -10949,15 +10947,6 @@ elements:
     version: "1.0"
     order: 11
     note: ""
-  - name: "11 C-ITS"
-    guid: "{E3FE0C2F-C5AD-44fd-AE3B-6C941A43DA9B}"
-    type: "Requirement"
-    stereotype: "FRAME_User_Need_Group"
-    status: "Proposed"
-    version: "1.0"
-    order: 11
-    note: |
-      This group contains C-ITS relevant activities based on the different message types.
   - name: "9.10.1.7"
     guid: "{39D83744-354C-4ff0-8DBF-5515D100C2FE}"
     type: "Requirement"
@@ -11065,7 +11054,4 @@ elements:
     note: |
       Driving Comfort related services are in User need service 3
     links:
-      - "Abstraction → FRAME_User_Need_Topic1 C-ITS System"  # {065A1478-08C5-4e0a-A4B8-DDABEE88DEB8} → {D06129C3-AA43-483b-85AF-87DB2C48E04C}
-      - "Abstraction → FRAME_User_Need_Topic4 IVIM Messages"  # {3E2ECF4C-152E-4bdd-A3E6-2B1F76EEFC1C} → {857CA053-1A9D-4a23-9E1B-0AFA0A439BC4}
-      - "Abstraction → FRAME_User_Need_Topic5 SPAT/MAP Messages"  # {CDBA1181-101D-4096-ACF5-895BA09D2838} → {E1094F3C-7DD4-43f9-AFC2-3010DD9A5DF0}
-      - "Abstraction → FRAME_User_Needs topic 6 Future Message"  # {53F590D7-F624-466e-9F97-A5810CC25CC2} → {F581827D-6BA9-49fd-AE76-72404E2157D4}
+      - "Association «belongs to» → 11 C-ITS"  # {C4DB9AF8-A9DE-43e8-B4B0-4FA98EA8DC71} → {2A0EFE34-6AB2-4e95-8769-B45BCF8C639D}

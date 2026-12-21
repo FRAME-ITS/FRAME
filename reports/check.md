@@ -1,35 +1,17 @@
 # Model check – FRAME.qea
 
-**0 errors, 18 warnings**
+**0 errors, 12 warnings**
 
 | Rule | Related issue | Errors | Warnings |
 |---|---|---|---|
-| duplicate |  | 0 | 1 |
 | function-flows |  | 0 | 1 |
-| uml-link |  | 0 | 5 |
 | unused-flow | #76 | 0 | 11 |
 
 ## Warnings
 
-<details><summary><b>duplicate</b> (1)</summary>
-
-- 2× User_Need_Group **11 C-ITS** in the FRAME Repository
-
-</details>
-
 <details><summary><b>function-flows</b> (1)</summary>
 
 - Low_Level_Function **F6.5.8 Enable Final Approval of Trip Plan** (Frame Repository) has no IN and OUT data flows
-
-</details>
-
-<details><summary><b>uml-link</b> (5)</summary>
-
-- plain UML Abstraction User_Need_Group **11 C-ITS** (Frame Repository) → FRAME_User_Need Service 1 Road Safety: FRAME elements are linked by FRAME relationships
-- plain UML Abstraction User_Need_Group **11 C-ITS** (Frame Repository) → FRAME_User_Need_Service 2 Traffic Efficiency: FRAME elements are linked by FRAME relationships
-- plain UML Abstraction User_Need_Group **11 C-ITS** (Frame Repository) → FRAME_User_Need_Service 3 Driving Comfort: FRAME elements are linked by FRAME relationships
-- plain UML Aggregation High_Level_Data_Flow **to-bridge_and_tunnel_outputs** (Frame Repository) → to-mt_outputs: FRAME elements are linked by FRAME relationships
-- plain UML Assembly High_Level_Data_Flow **ft-mpto_inputs** (Frame Repository) → ft-monitor_PT_Fleet_inputs: FRAME elements are linked by FRAME relationships
 
 </details>
 

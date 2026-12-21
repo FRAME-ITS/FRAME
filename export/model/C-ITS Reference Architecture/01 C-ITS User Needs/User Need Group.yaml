@@ -3,13 +3,4 @@ guid: "{F5DA3424-AFDA-49ef-92F1-3612CA6B6CF1}"
 alias: ""
 version: "1.0"
 note: ""
-elements:
-  - name: "11 C-ITS"
-    guid: "{78549CD5-26C5-43eb-B47E-C548DEDE3D25}"
-    type: "Requirement"
-    stereotype: "FRAME_User_Need"
-    status: "Proposed"
-    version: "1.0"
-    order: 0
-    note: |
-      This group contains C-ITS relevant activities based on the different message types.
+elements: []

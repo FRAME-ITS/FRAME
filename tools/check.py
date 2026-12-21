@@ -33,7 +33,7 @@ ENDPOINT = set(FUNC) | {'FRAME_Terminator', 'FRAME_Datastore'}
 UN = {'FRAME_User_Need': 0, 'FRAME_User_Need_Topic': 1, 'FRAME_User_Need_Service': 2, 'FRAME_User_Need_Group': 3}
 ISSUE = {'dangling': '', 'self-reference': '#62', 'in-out': '#69', 'componentof': '#80, #81', 'generalization': '#79',
          'servedby': '', 'belongsto': '#16', 'subterminator': '#68', 'contains': '', 'stereotype-spelling': '#86', 'unused-flow': '#76', 'function-flows': '', 'function-parent': '',
-         'context-diagram': '#91', 'duplicate': '', 'release-hygiene': '', 'uml-link': ''}
+         'context-diagram': '#91', 'duplicate': '', 'release-hygiene': '', 'uml-link': '', 'un-once': ''}
 norm = lambda s: (s or '').lower().replace(' ', '')
 
 
@@ -141,6 +141,15 @@ def main(argv):
     for (st, n), lst in seen.items():
         if len(lst) > 1:
             W('duplicate', f'{len(lst)}× {st.replace("FRAME_", "")} **{n}** in the FRAME Repository')
+
+    # every User Need, topic, service and group only once in the whole model (2026-12-21)
+    unf = defaultdict(list)
+    for o in obj.values():
+        if o['st'] in UN and o['name'] and not o['pkg'].startswith(META):
+            unf[o['name']].append(o)
+    for n, lst in unf.items():
+        if len(lst) > 1:
+            E('un-once', f'{len(lst)}× **{n}** ({", ".join(sorted(where(o) + " " + o["st"].replace("FRAME_", "") for o in lst))}): a user-need element exists only once – reference architectures link to the FRAME Repository element')
 
     # --- release hygiene
     for pid, (name, parent) in pk.items():

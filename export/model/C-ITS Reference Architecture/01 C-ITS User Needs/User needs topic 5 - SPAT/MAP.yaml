@@ -39,7 +39,9 @@ elements:
       5 - SPAT/MAP related
       6 -for future messages to be defined
     links:
-      - "Association «belongs to» → FRAME_User_Need_Service 3 Driving Comfort"  # {0B05B657-DEFA-4cf8-8612-A6AB717A2158} → {10E16CB6-028A-4e5c-9528-B7DFC84CB6BE}
+      - "Association «belongs to» → FRAME_User_Need Service 1 Road Safety"  # {E07BD5D9-119C-4d05-B1E3-5F266C2D3D2D} → {D44DDEAE-8062-4c82-939B-EEACD3D717FE}
+      - "Association «belongs to» → FRAME_User_Need_Service 2 Traffic Efficiency"  # {6D816550-4731-4669-93A6-CA4CC82EA256} → {75EC0471-4697-4eac-8A54-CC9FEEE18D3F}
+      - "Association «belongs to» → FRAME_User_Need_Service 3 Driving Comfort"  # {0B05B657-DEFA-4cf8-8612-A6AB717A2158} → {7FD200B0-71F3-4793-97F7-1CE6840ABF5F}
   - name: "11.1.5.1"
     guid: "{159FAE41-53DC-4633-9EAB-187BA2207820}"
     type: "Requirement"
