@@ -1,28 +1,28 @@
 # PR #95 – review summary
 
-For the FRAME Maintainers. This summary lets you review pull request [#95](https://github.com/FRAME-ITS/FRAME/pull/95) without Enterprise Architect and without reading 6,000 changes. It compares the model exports (`export/`, one YAML file per package) of the base `release/5.3.0` (working model 5.3-dev) with the PR head `fix/model-conventions` (656d1ac). Every number below comes from that comparison; the full list of changed links is in [`pr95_review_changes.csv`](pr95_review_changes.csv).
+For the FRAME Maintainers. This summary lets you review pull request [#95](https://github.com/FRAME-ITS/FRAME/pull/95) without Enterprise Architect and without reading 6,000 changes. It compares the model exports (`export/`, one YAML file per package) of the base `release/5.3.0` (working model 5.3-dev) with the PR head `fix/model-conventions` (e0288ed). Every number below comes from that comparison; the full list of changed links is in [`pr95_review_changes.csv`](pr95_review_changes.csv).
 
 **What you are asked to confirm** (about 30–45 minutes):
 
-1. **The rules** (section 2) are right. All changes were made by scripts that apply these rules. `tools/check.py` of this PR, run again on 21.12.2026: release 5.2 has 322 errors, the PR head 0 errors and 13 warnings (the committed `reports/check.md` is from 6.11.2026). Section 5 lists what the check does not catch yet.
+1. **The rules** (section 2) are right. All changes were made by scripts that apply these rules. `tools/check.py` of this PR, run again on 21.12.2026: release 5.2 has 322 errors, the PR head 0 errors and 18 warnings. Section 5 describes the last fixes and the rules added on 21.12.2026.
 2. **Nothing was lost** (section 3): every removed or renamed element and every removed link is listed with its reason.
 3. **The content decisions marked ⚠** (section 3.4): issues #82, #84, #85 and #87, decided on 7.11.2026, change meaning, not only form.
-4. **The sample** (section 4): 20 changes picked at random look right. 9 of them have a link to the page on FRAME Online, which already shows the model of this PR.
+4. **The sample** (section 4): 20 changes picked at random look right. 8 of them have a link to the page on FRAME Online, which already shows the model of this PR.
 
 The IN/OUT relabelling of data flows (category C) is decided by **TCP-2026-01** (vote 24.12.2026–7.1.2027) and is not part of this review.
 
 ## 1. What changed, in numbers
 
-Links (connectors): **14,445 before → 14,336 after**. Of the links before, 8,375 are unchanged, 5,902 changed and 168 were removed; 59 were added. Elements: **5,425 → 5,408** (25 removed, 8 added; plus 31 orphaned elements without a package, which the export never contained).
+Links (connectors): **14,445 before → 14,325 after**. Of the links before, 8,360 are unchanged, 5,906 changed and 179 were removed; 59 were added. Elements: **5,425 → 5,408** (25 removed, 8 added; plus 31 orphaned elements without a package, which the export never contained).
 
 | Category | Total | FRAME Repository | C-ITS RA | eCall RA | NAP RA | National Body RA | SSTP RA | Meta-model | Toolbox profile | Test Package |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **A** Relationship name spelled the same way (meaning unchanged) | 4,988 | 4941 |  |  | 45 |  |  | 2 |  |  |
-| **B** Direction corrected to part → whole (and similar) | 256 | 57 | 93 | 20 | 39 | 17 | 13 | 8 | 9 |  |
+| **A** Relationship name spelled the same way (meaning unchanged) | 4,915 | 4868 |  |  | 45 |  |  | 2 |  |  |
+| **B** Direction corrected to part → whole (and similar) | 328 | 129 | 93 | 20 | 39 | 17 | 13 | 8 | 9 |  |
 | **C** IN/OUT of data flows – **decided by TCP-2026-01**, not part of this review | 178 | 152 |  |  | 24 |  |  | 2 |  |  |
-| **D** Plain UML link or wrong type → FRAME relationship of MDG V1.3 | 474 | 79 | 58 | 74 | 100 | 96 | 59 | 8 |  |  |
+| **D** Plain UML link or wrong type → FRAME relationship of MDG V1.3 | 479 | 84 | 58 | 74 | 100 | 96 | 59 | 8 |  |  |
 | **E** Link moved to the element it was merged into | 6 |  |  |  | 4 |  |  | 2 |  |  |
-| **F** Links removed | 168 | 19 | 44 | 24 | 21 | 5 | 8 | 11 | 9 | 27 |
+| **F** Links removed | 179 | 30 | 44 | 24 | 21 | 5 | 8 | 11 | 9 | 27 |
 | **G** Links added | 59 | 10 | 1 |  | 6 | 5 |  | 5 | 32 |  |
 
 RA = reference architecture. The Meta-model and the Toolbox profile define the stereotypes; they are not part of the architecture content.
@@ -42,7 +42,7 @@ These conventions are taken from how the FRAME Repository 5.2 is modelled – th
 | «contains» | Association | low-level data flow → Information Object (decided 3.12.2026); Application → low-level function / data store / physical data flow | |
 | «IN» / «OUT» | Association | IN: function, functional area, system, terminator or data store → data flow; OUT: data flow → the same (**TCP-2026-01**) | |
 
-A relationship name is written one way only (#86): «component of», not «Componentof» or «componentof»; «served by», not «Servedby»; «belongs to», not «belongsto». This is all of category A (4,988 links): the name is spelled differently, the link itself does not change. (69 of these links are still wrong for another reason – see section 5.)
+A relationship name is written one way only (#86): «component of», not «Componentof» or «componentof»; «served by», not «Servedby»; «belongs to», not «belongsto». This is all of category A (4,988 links): the name is spelled differently, the link itself does not change.
 
 ### 2.2 Other relationship changes: reference architectures, meta-model and some FRAME Repository links
 
@@ -91,23 +91,30 @@ In the reference architectures many links between FRAME elements were plain UML 
 | 20 elements `FRAME_…1`, `…2` | test instances of 19 FRAME stereotypes | Test Package | Test Package removed (self-contained test of the meta-model; kept in the git history) |
 | 31 elements without a package | functional areas, data stores, flows … named “Activity”, “Object”, “Interface” | none (EA integrity check: *Orphaned object*) | not in any diagram, no links (only EA_IMPORT_STUB had a link to itself); listed in `reports/fix_2026-11-06_orphaned_elements.md` |
 
-### 3.2 Links removed (168)
+### 3.2 Links removed (179)
 
 - 34 with one of the removed elements above (27 of them in the Test Package);
-- 37 duplicates: the same two elements stay linked by a FRAME relationship;
-- 97 links the meta-model does not allow (section 2.2) or that a decision replaced (13 links Business Expectation → Mission Statement, #85) – 88 in reference architectures, meta-model and profile – and 9 in the FRAME Repository:
+- 41 duplicates: the same two elements stay linked by a FRAME relationship;
+- 104 links removed by a rule (sections 2.2 and 5) or by a decision (13 links Business Expectation → Mission Statement, #85) – 88 in reference architectures, meta-model and profile – and 16 in the FRAME Repository:
 
-  - «componentof» mt.mffo_current_inter-urban_traffic_data → mt.mffo_current_road_network_data
-  - «belongsto» F8.4.1 Provide Freight Transport User Interface → F8.4.1 Provide Freight Transport User Interface
-  - «componentof» mt.mffo_current_urban_traffic_data → mt.mffo_current_road_network_data
-  - «Componentof» flds-psef_location_data → flds-emergency_vehicle_location
+  - plain UML Association F5.15.1 Provide Detection for the Vehicle Surroundings → F5.15.3.1 Predict Host Vehicle Trajectory
   - «componentof» mt.mffo_historic_urban_traffic_data → mt.mffo_historic_road_network_data
-  - «componentof» fo.co-request_PSAP_data_output → fo.co-PSAP_data_inputs
-  - «component of» fo.co-PSAP_data_update → fo.co-PSAP_data_inputs
+  - plain UML Association F5.15.1 Provide Detection for the Vehicle Surroundings → F5.15.5 Collect & forward local Host Vehicle conditions
+  - «belongsto» F8.4.1 Provide Freight Transport User Interface → F8.4.1 Provide Freight Transport User Interface
+  - «componentof» mt.mffo_current_inter-urban_traffic_data → mt.mffo_current_road_network_data
   - «Componentof» flds-psef_location_data → flds-emergency_call_location
+  - «Componentof» flds-psef_location_data → flds-emergency_vehicle_location
+  - plain UML Association F5.15 Provide In-vehicle Detection and Analysis → F5.15.3.1 Predict Host Vehicle Trajectory
+  - «componentof» fo.co-request_PSAP_data_output → fo.co-PSAP_data_inputs
   - «componentof» mt.mffo_historic_intre-urban_traffic_data → mt.mffo_historic_road_network_data
+  - «componentof» mt.mffo_current_urban_traffic_data → mt.mffo_current_road_network_data
+  - «componentof» fd.hgvd-implement_route → F9.4 Provide Hazardous Goods Management
+  - «component of» fo.co-PSAP_data_update → fo.co-PSAP_data_inputs
+  - plain UML Association F5.15 Provide In-vehicle Detection and Analysis → F5.15.3.2 Analyse Road Situation around Host Vehicle
+  - «componentof» td.hgvd-route_request_response → F9.4 Provide Hazardous Goods Management
+  - «Servedby» 5.3.1.2 → F1.1 Set up Contract
 
-  Eight are «component of» links between two low-level data flows; the low-level flow is now «component of» the high-level parent instead (#80). The last one is the self-link of F8.4.1 (#62).
+  «component of» between two low-level data flows: the low-level flow is now «component of» the high-level parent instead (#80); the self-link of F8.4.1 (#62); the last fixes of section 5 (5.3.1.2 → F1.1, two flows «component of» F9.4, plain links from F5.15 / F5.15.1 to low-level functions that have their own parent).
 
 ### 3.3 Elements renamed (27)
 
@@ -188,9 +195,9 @@ Picked at random (seed 95), at least one from each category except C. For each: 
 
 | # | Cat. | Where | Before | After | Look at | OK? |
 |---|---|---|---|---|---|---|
-| 1 | A | FRAME Repository | 7.4.1.9 *(User Need)* «Servedby» F5.12.7 Communicate with In-vehicle Systems *(Low Level Function)* | 7.4.1.9 *(User Need)* «served by» F5.12.7 Communicate with In-vehicle Systems *(Low Level Function)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/functions/f5/12/7/) |  |
-| 2 | A | FRAME Repository | 3.1.0.2 *(User Need)* «Servedby» F7.2.1 Analyse Image *(Low Level Function)* | 3.1.0.2 *(User Need)* «served by» F7.2.1 Analyse Image *(Low Level Function)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/functions/f7/2/1/) |  |
-| 3 | A | FRAME Repository | 10.5.0.1 *(User Need)* «Servedby» F4.1.14 Provide PT Passenger Vehicle Alarm Facility *(Low Level Function)* | 10.5.0.1 *(User Need)* «served by» F4.1.14 Provide PT Passenger Vehicle Alarm Facility *(Low Level Function)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/functions/f4/1/14/) |  |
+| 1 | A | FRAME Repository | 7.4.3.9 *(User Need)* «Servedby» F3.1.1.5.20 Output c&i to Drivers using Urban Roads *(Low Level Function)* | 7.4.3.9 *(User Need)* «served by» F3.1.1.5.20 Output c&i to Drivers using Urban Roads *(Low Level Function)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/functions/f3/1/1/5/20/) |  |
+| 2 | A | FRAME Repository | 4.1.1.1 *(User Need)* «Servedby» F1.5.1 Check User's Rights *(Low Level Function)* | 4.1.1.1 *(User Need)* «served by» F1.5.1 Check User's Rights *(Low Level Function)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/functions/f1/5/1/) |  |
+| 3 | A | FRAME Repository | 3.1.0.1 *(User Need)* «Servedby» F7.5.1 Manage Rules *(Low Level Function)* | 3.1.0.1 *(User Need)* «served by» F7.5.1 Manage Rules *(Low Level Function)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/functions/f7/5/1/) |  |
 | 4 | B | FRAME Repository | fnap-mt_inputs *(High Level Data Flow)* «Componentof» fnap.cp-support_request *(Low Level Data Flow)* | fnap.cp-support_request *(Low Level Data Flow)* «component of» fnap-mt_inputs *(High Level Data Flow)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/data-flows/fnap-cp-support_request/) |  |
 | 5 | B | FRAME Repository | mt.mpto_data_from_road_network_predictions *(High Level Data Flow)* «Componentof» mt.mpto_data_transfer *(Low Level Data Flow)* | mt.mpto_data_transfer *(Low Level Data Flow)* «component of» mt.mpto_data_from_road_network_predictions *(High Level Data Flow)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/data-flows/mt-mpto_data_transfer/) |  |
 | 6 | B | C-ITS RA | FRAME_User_Need_Topic1 C-ITS System *(User Need Topic)* «Abstraction» 11.1.1.2 *(User Need)* | 11.1.1.2 *(User Need)* «belongs to» FRAME_User_Need_Topic1 C-ITS System *(User Need Topic)* | – |  |
@@ -202,26 +209,30 @@ Picked at random (seed 95), at least one from each category except C. For each: 
 | 12 | D | NAP RA | Metadata Management Module *(Application)* «Usage» PDF Metadata to Content Consumer *(Physical Data Flow)* | Metadata Management Module *(Application)* «contains» PDF Metadata to Content Consumer *(Physical Data Flow)* | – |  |
 | 13 | D | C-ITS RA | FRAME_User_Need_Service 2 Traffic Efficiency *(User Need)* «Abstraction» FRAME_User_Need_Topic3 CAM Messages *(User Need Topic)* | FRAME_User_Need_Service 2 Traffic Efficiency *(User Need)* «belongs to» FRAME_User_Need_Topic3 CAM Messages *(User Need Topic)* | – |  |
 | 14 | E | NAP RA | NAP Content Provider *(Actor)* «is Type of» NAP Content Provider *(Terminator)* | Content Provider *(Actor)* «is Type of» NAP Content Provider *(Terminator)* | – |  |
-| 15 | F | FRAME Repository | mt.mffo_historic_intre-urban_traffic_data *(Low Level Data Flow)* «componentof» mt.mffo_historic_road_network_data *(Low Level Data Flow)* | (none) | [page](https://frame-its.github.io/FRAME-online/model/5.3/data-flows/mt-mffo_historic_intre-urban_traffic_data/) |  |
-| 16 | F | eCall RA | vehicleType *(Information Object)* «Usage» eCall MSD *(Information Object)* | (none) | – |  |
-| 17 | F | Meta-model | Terminator/ Subterminator *(Terminator)* «Instantiate» Terminator/ Subterminator *(Terminator)* | (none) | – |  |
-| 18 | F | NAP RA | Better defined operational environment *(ITS Service Added Value)* «defines» NAP *(Stakeholder)* | (none) | – |  |
-| 19 | G | Toolbox profile | (none) | FRAME_Component *(stereotype)* «stereotyped relationship» FRAME_Role *(stereotype)* | – |  |
-| 20 | G | FRAME Repository | (none) | F3.1.2.14.6 Send Messages to Approaching Inter-urban Vehicles *(Low Level Function)* «component of» F3.1.2.14 Implement Inter-urban Traffic Management Strategy *(High Level Function)* | [page](https://frame-its.github.io/FRAME-online/model/5.3/functions/f3/1/2/14/6/) |  |
+| 15 | F | FRAME Repository | flds-psef_location_data *(Low Level Data Flow)* «Componentof» flds-emergency_vehicle_location *(Low Level Data Flow)* | (none) | [page](https://frame-its.github.io/FRAME-online/model/5.3/data-flows/flds-psef_location_data/) |  |
+| 16 | F | eCall RA | PSAP Number *(Information Object)* «Usage» PSAP Operational List *(Information Object)* | (none) | – |  |
+| 17 | F | FRAME Repository | F3.1.1.5 Provide Urban Traffic Management Facilities *(High Level Function)* «Association» F3.1.1.5.12 Prevent Access to Urban Zones *(Low Level Function)* | (none) | – |  |
+| 18 | F | NAP RA | NAP Operator *(Actor)* «is Type of» NAP *(Stakeholder)* | (none) | – |  |
+| 19 | G | NAP RA | (none) | Better data visibility and usability *(Business Expectation)* «defines» Fulfilling National Access Point obligations according to ITS directive *(ITS Service)* | – |  |
+| 20 | G | Toolbox profile | (none) | FRAME_ITS_Business_Process *(stereotype)* «stereotyped relationship» FRAME_ITS_Business_Process *(stereotype)* | – |  |
 
 Note on #13: the element named “FRAME_User_Need_Service 2 Traffic Efficiency” in the C-ITS RA has the stereotype User Need, so «belongs to» its topic is right by the rules – but its name is misleading. Such names are not changed by this PR.
 
-## 5. Known issues that this PR does not fix
+## 5. Last fixes (21.12.2026) and what is left
 
-Found while preparing this summary; `check.py` does not test them yet. They are in the model before and after this PR.
+Preparing this summary showed links that broke the conventions but were not tested by `check.py`. They were fixed in commit e0288ed (script `tools/fixes/2026-12-21_repository_link_types.py`, report `reports/fix_2026-12-21_repository_link_types.md`) and `check.py` now tests them:
 
-- **69 links Low-Level Function «belongs to» User Need** in the FRAME Repository (User Needs 9.10.1.8, 9.10.1.9 and the 9.11.x group, e.g. F5.14.17 «belongs to» 9.11.1.2). By the rules they should be User Need «served by» function.
-- User Need 5.3.1.2 «served by» F1.1 Set up Contract, a high-level function (the rule says low-level).
-- High-level data flow mt.ptja_maintenance_information «served by» mt.ptja_data_transfer (a data flow to a data flow).
-- Low-level data flows fd.hgvd-implement_route and td.hgvd-route_request_response «component of» F9.4, a function.
-- The diagram of F3.1.2.14 still carries the old name “…Management Traffic Strategy”.
+- 69 links Low-Level Function «belongs to» User Need (User Needs 9.10.1.8, 9.10.1.9 and the 9.11 group) → User Need «served by» Low-Level Function;
+- User Need 5.3.1.2 (Incident Management) «served by» F1.1 Set up Contract (Electronic Payment) removed – 5.3.1.2 stays served by F2.1.2.1, F2.1.2.3, F2.1.2.5 and F5.11.7;
+- mt.ptja_maintenance_information «served by» mt.ptja_data_transfer → «component of»;
+- fd.hgvd-implement_route and td.hgvd-route_request_response «component of» F9.4 removed (they are «component of» their high-level flows and linked to F9.4.6 by IN/OUT);
+- 7 plain UML Aggregations between data flows → «component of» (part → whole);
+- 8 plain UML Associations high-level → low-level function removed: each low-level function already has its «component of» parent;
+- diagram “DFD F3.1.2.14 Implement Inter-urban **Management Traffic** Strategy” renamed like the function.
 
-Proposal: fix them in a follow-up pull request after release 5.3, with an added rule in `check.py`, unless you prefer to include them now.
+New rules in `check.py` (errors in the FRAME Repository): a link between a function and a User Need is only User Need «served by» low-level function; «component of» never links a data flow to a function. Plain UML links between FRAME elements are reported as warnings.
+
+**Left as warnings** (need a decision, not a mechanical fix): ft-mpto_inputs – ft-monitor_PT_Fleet_inputs and to-bridge_and_tunnel_outputs – to-mt_outputs (plain links between two top-level flows, direction not clear); the C-ITS User Need group 11 (two groups “11 C-ITS”, plain Abstraction links to its services). FRAME Online still shows the model before commit e0288ed; the sample links point only to changes that this commit did not touch.
 
 ## 6. Not covered by this summary
 
